@@ -1,0 +1,34 @@
+{
+  "_comentario": "Buscas automáticas nas APIs (ligue com ativo: true depois de pôr as chaves em promo/.env). Cada busca pode fixar a categoria. Lojas sem API (KaBuM!, Terabyte, Pichau, Amazon...) entram pela lista de vigiados (promo.py vigiar <url>) ou por link avulso (promo.py add).",
+  "shopee": {
+    "ativo": false,
+    "ordem": "vendas",
+    "limite": 20,
+    "preco_minimo": 30,
+    "comissao_minima": 3,
+    "buscas": [
+      {"palavra": "mouse gamer", "categoria": "mouse"},
+      {"palavra": "teclado mecanico", "categoria": "teclado"},
+      {"palavra": "headset gamer", "categoria": "headset"},
+      {"palavra": "mousepad gamer grande", "categoria": "mousepad"},
+      {"palavra": "suporte monitor articulado", "categoria": "suporte"},
+      {"palavra": "fita led rgb", "categoria": "iluminacao"},
+      {"palavra": "hub usb c", "categoria": "carregador"},
+      {"palavra": "ssd nvme 1tb", "categoria": "ssd"},
+      {"palavra": "fone bluetooth", "categoria": "fone"},
+      {"palavra": "microfone usb", "categoria": "microfone"}
+    ]
+  },
+  "aliexpress": {
+    "ativo": false,
+    "limite": 20,
+    "preco_minimo": 15,
+    "buscas": [
+      {"palavra": "mechanical keyboard", "categoria": "teclado"},
+      {"palavra": "gaming mouse", "categoria": "mouse"},
+      {"palavra": "usb c hub", "categoria": "carregador"},
+      {"palavra": "desk mat", "categoria": "mousepad"},
+      {"palavra": "monitor light bar", "categoria": "iluminacao"}
+    ]
+  }
+}

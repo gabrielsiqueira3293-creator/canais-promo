@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fila de posts</title>
+<style>
+  :root {
+    --fundo: #f4f5f7; --cartao: #ffffff; --tinta: #111827; --suave: #6b7280; --linha: #e5e7eb;
+    --verde: #16a34a; --verde-claro: #dcfce7; --balao: #d9fdd3; --ambar: #b45309; --ambar-claro: #fef3c7;
+    --raio: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fundo); color: var(--tinta); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--tinta); color: #fff; padding: 14px 20px; }
+  header .linha1 { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; }
+  header h1 { margin: 0; font-size: 20px; }
+  header .contagem { color: #d1d5db; font-variant-numeric: tabular-nums; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { border: 1px solid #374151; background: transparent; color: #e5e7eb; border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+  .chip[aria-pressed="true"] { background: #fff; color: var(--tinta); border-color: #fff; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 140px; }
+  details.ajuda { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px 16px; margin-bottom: 18px; }
+  details.ajuda summary { cursor: pointer; font-weight: 600; }
+  details.ajuda ol { margin: 10px 0 4px; padding-left: 20px; }
+  h2.rodada { display: flex; align-items: center; gap: 10px; font-size: 18px; margin: 28px 0 12px; }
+  h2.rodada .hora { background: var(--tinta); color: #fff; border-radius: 8px; padding: 2px 10px; font-variant-numeric: tabular-nums; }
+  h2.rodada .agora { background: var(--ambar-claro); color: var(--ambar); border-radius: 999px; font-size: 12px; padding: 2px 10px; font-weight: 600; }
+  .post { display: grid; grid-template-columns: 220px 1fr; gap: 16px; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px; margin-bottom: 12px; }
+  .post.feito { opacity: .55; }
+  .post img { width: 220px; height: 220px; object-fit: contain; background: #fff; border-radius: 10px; border: 1px solid var(--linha); cursor: zoom-in; }
+  .topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .canal { color: #fff; border-radius: 6px; padding: 2px 9px; font-size: 13px; font-weight: 700; }
+  .nota { font-size: 12px; color: var(--suave); }
+  .selo-status { margin-left: auto; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
+  .selo-status.postado { background: var(--verde-claro); color: var(--verde); }
+  .selo-status.pulado, .selo-status.expirado { background: #fee2e2; color: #b91c1c; }
+  .balao { background: var(--balao); border-radius: 10px; padding: 10px 12px; white-space: normal; word-break: break-word; font-size: 14.5px; }
+  .balao a { color: #027eb5; }
+  .motivos { font-size: 12px; color: var(--suave); margin: 6px 0 0; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .acoes button, .acoes a { font: inherit; font-size: 14px; border-radius: 9px; padding: 8px 12px; border: 1px solid var(--linha); background: #fff; color: var(--tinta); cursor: pointer; text-decoration: none; }
+  .acoes .principal { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  .acoes .ok { background: var(--verde); color: #fff; border-color: var(--verde); }
+  .acoes button:focus-visible, .chip:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+  .rodape { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--linha); padding: 10px 16px; display: flex; gap: 10px; align-items: center; z-index: 5; }
+  .rodape code { flex: 1; background: var(--fundo); border-radius: 8px; padding: 8px 10px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
+  .rodape button { font: inherit; border-radius: 9px; padding: 8px 14px; border: 0; background: var(--tinta); color: #fff; cursor: pointer; }
+  .aviso { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 8px 14px; border-radius: 9px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
+  .aviso.on { opacity: 1; }
+  .vazio { text-align: center; color: var(--suave); padding: 60px 0; }
+  dialog { border: 0; border-radius: var(--raio); padding: 0; max-width: 92vw; }
+  dialog img { display: block; max-width: 92vw; max-height: 86vh; }
+  @media (max-width: 640px) {
+    header { position: static; }
+    .filtros { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .chip { white-space: nowrap; }
+    .post { grid-template-columns: 1fr; }
+    .post img { width: 100%; height: auto; max-height: 320px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .aviso { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="linha1">
+    <h1 id="titulo">Fila de posts</h1>
+    <span class="contagem" id="contagem"></span>
+  </div>
+  <div class="filtros" id="filtros"></div>
+</header>
+<main>
+  <details class="ajuda">
+    <summary>Como postar (semiautomático)</summary>
+    <ol>
+      <li>Abra o canal no WhatsApp (Web ou Desktop no computador, ou no celular). O botão <b>Abrir canal</b> leva até ele.</li>
+      <li><b>1 · Copiar imagem</b> e cole no canal (Ctrl+V). O WhatsApp abre a imagem com campo de legenda.</li>
+      <li><b>2 · Copiar texto</b> e cole na legenda. Confira o link e o preço e envie.</li>
+      <li>Marque <b>✓ Postado</b>. Ao fim da rodada, copie o comando do rodapé e cole para o Claude (ou rode no terminal): o banco fica sabendo o que foi ao ar.</li>
+    </ol>
+    No celular, <b>Compartilhar</b> manda imagem e texto juntos para o WhatsApp (quando o aparelho permite). Se o preço mudou na loja, use <b>Pular</b>.
+  </details>
+  <div id="lista"></div>
+</main>
+<div class="rodape">
+  <code id="comando"></code>
+  <button type="button" id="copiar-comando">Copiar comando</button>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const DADOS = /*DADOS*/null;
+const CHAVE = "promo-fila-" + DADOS.dia;
+const estado = JSON.parse(localStorage.getItem(CHAVE) || "{}");
+let filtro = "todos", soPendentes = false;
+
+function salvar() { localStorage.setItem(CHAVE, JSON.stringify(estado)); render(); }
+function statusDe(i) { return estado[i.id] || (i.status === "fila" ? "fila" : i.status); }
+function avisar(t) { const a = document.getElementById("aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove("on"), 1800); }
+
+async function copiarTexto(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  avisar("Texto copiado");
+}
+function blobDaImagem(src) {
+  return new Promise((ok, erro) => {
+    const img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = () => { const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext("2d").drawImage(img, 0, 0); c.toBlob(b => b ? ok(b) : erro(new Error("sem imagem")), "image/png"); };
+    img.onerror = erro; img.src = src;
+  });
+}
+async function copiarImagem(i) {
+  try { const b = await blobDaImagem(i.imagem); await navigator.clipboard.write([new ClipboardItem({"image/png": b})]); avisar("Imagem copiada: cole no canal"); }
+  catch { baixar(i); avisar("Este navegador não copia imagem: baixei o arquivo"); }
+}
+function baixar(i) { const a = document.createElement("a"); a.href = i.imagem; a.download = `oferta-${i.id}.png`; a.target = "_blank"; a.click(); }
+async function compartilhar(i) {
+  try {
+    const b = await blobDaImagem(i.imagem);
+    const f = new File([b], `oferta-${i.id}.png`, {type: "image/png"});
+    if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], text: i.texto}); return; }
+    await navigator.share({text: i.texto});
+  } catch (e) { if (e.name !== "AbortError") { copiarTexto(i.texto); } }
+}
+function marcar(i, s) { estado[i.id] = estado[i.id] === s ? "fila" : s; salvar(); }
+
+function comando() {
+  const feitos = DADOS.itens.filter(i => estado[i.id] === "postado").map(i => i.id);
+  const pulados = DADOS.itens.filter(i => estado[i.id] === "pulado").map(i => i.id);
+  if (!feitos.length && !pulados.length) return "Marque os posts como ✓ Postado ou Pular para gerar o comando";
+  return DADOS.comando + (feitos.length ? " " + feitos.join(" ") : "") + (pulados.length ? " --pulados " + pulados.join(" ") : "");
+}
+
+function proximaRodada() {
+  const agora = new Date(); const hoje = agora.toISOString().slice(0, 10);
+  if (hoje !== DADOS.dia) return null;
+  const hm = agora.toTimeString().slice(0, 5);
+  const horas = [...new Set(DADOS.itens.filter(i => statusDe(i) === "fila").map(i => i.rodada))].sort();
+  return horas.find(h => h >= hm) || horas[horas.length - 1] || null;
+}
+
+function el(tag, attrs = {}, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn); else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v); }
+  for (const f of filhos) if (f != null) e.append(f);
+  return e;
+}
+
+function render() {
+  document.getElementById("titulo").textContent = "Fila de posts · " + DADOS.dia.split("-").reverse().join("/");
+  const n = s => DADOS.itens.filter(i => statusDe(i) === s).length;
+  document.getElementById("contagem").textContent = `${n("fila")} para postar · ${n("postado")} postados · ${n("pulado") + n("expirado")} fora · gerado ${DADOS.gerado}`;
+  const canais = [...new Map(DADOS.itens.map(i => [i.canal, i])).values()];
+  const filtros = document.getElementById("filtros"); filtros.innerHTML = "";
+  const chip = (id, nome) => el("button", {class: "chip", type: "button", "aria-pressed": String(filtro === id), on: {click: () => { filtro = id; render(); }}}, nome);
+  filtros.append(chip("todos", "Todos os canais"), ...canais.map(c => chip(c.canal, c.canal_nome)));
+  filtros.append(el("button", {class: "chip", type: "button", "aria-pressed": String(soPendentes), on: {click: () => { soPendentes = !soPendentes; render(); }}}, "Só pendentes"));
+
+  const lista = document.getElementById("lista"); lista.innerHTML = "";
+  const itens = DADOS.itens.filter(i => (filtro === "todos" || i.canal === filtro) && (!soPendentes || statusDe(i) === "fila"));
+  if (!itens.length) { lista.append(el("p", {class: "vazio"}, DADOS.itens.length ? "Nada com esse filtro." : "Fila vazia: rode a curadoria e monte a fila de novo.")); }
+  const prox = proximaRodada();
+  for (const hora of [...new Set(itens.map(i => i.rodada))].sort()) {
+    lista.append(el("h2", {class: "rodada"}, el("span", {class: "hora"}, hora), "Rodada", hora === prox ? el("span", {class: "agora"}, "próxima") : null));
+    for (const i of itens.filter(x => x.rodada === hora)) {
+      const s = statusDe(i);
+      const img = el("img", {src: i.imagem, alt: i.produto, loading: "lazy", on: {click: () => { const d = document.getElementById("zoom"); d.querySelector("img").src = i.imagem; d.showModal(); }}});
+      const acoes = el("div", {class: "acoes"},
+        el("button", {type: "button", class: "principal", on: {click: () => copiarImagem(i)}}, "1 · Copiar imagem"),
+        el("button", {type: "button", class: "principal", on: {click: () => copiarTexto(i.texto)}}, "2 · Copiar texto"),
+        i.link_canal ? el("a", {href: i.link_canal, target: "_blank", rel: "noopener"}, "Abrir canal") : null,
+        navigator.share ? el("button", {type: "button", on: {click: () => compartilhar(i)}}, "Compartilhar") : null,
+        el("button", {type: "button", on: {click: () => baixar(i)}}, "Baixar imagem"),
+        el("button", {type: "button", class: s === "postado" ? "ok" : "", on: {click: () => marcar(i, "postado")}}, s === "postado" ? "✓ Postado" : "Marcar postado"),
+        el("button", {type: "button", on: {click: () => marcar(i, "pulado")}}, s === "pulado" ? "Desfazer pular" : "Pular"));
+      const topo = el("div", {class: "topo"}, el("span", {class: "canal", style: `background:${i.cor}`}, i.canal_nome),
+        el("span", {class: "nota"}, `#${i.id}` + (i.nota != null ? ` · nota ${i.nota}` : "")),
+        s !== "fila" ? el("span", {class: "selo-status " + s}, s) : null);
+      const motivos = i.motivos && i.motivos.length ? el("p", {class: "motivos"}, "Por quê: " + i.motivos.join(" · ")) : null;
+      lista.append(el("article", {class: "post" + (s === "fila" ? "" : " feito")}, img, el("div", {}, topo, el("div", {class: "balao", html: i.html}), motivos, acoes)));
+    }
+  }
+  document.getElementById("comando").textContent = comando();
+}
+document.getElementById("copiar-comando").addEventListener("click", () => copiarTexto(comando()));
+document.getElementById("zoom").addEventListener("click", e => e.currentTarget.close());
+render();
+</script>
+</body>
+</html>

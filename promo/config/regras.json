@@ -1,0 +1,13 @@
+{
+  "_comentario": "Regras da curadoria. Mude com calma: nota mínima mais alta = menos posts e mais confiança no canal.",
+  "nota_minima_padrao": 55,
+  "janela_curta_dias": 30,
+  "janela_longa_dias": 90,
+  "dias_sem_repetir_no_canal": 3,
+  "queda_extra_para_repetir": 0.05,
+  "max_canais_por_oferta": 2,
+  "riscado_exige_historico_dias": 7,
+  "desconfiar_preco_de_acima": 1.30,
+  "validade_oferta_horas": 12,
+  "encurtador": "isgd"
+}

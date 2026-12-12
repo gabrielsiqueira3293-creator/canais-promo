@@ -1,0 +1,6 @@
+ID do pedido,Hora do pedido,Nome do item,Valor do pedido(R$),Comissão total do afiliado(R$),Status do pedido,Sub_id1
+SP-0001,2026-12-10 21:13,Mouse gamer exemplo,89.90,8.99,Concluído,hardware
+SP-0002,2026-12-10 21:40,Hub USB-C exemplo,59.90,5.39,Pendente,achadinhos
+SP-0003,2026-12-11 12:31,Teclado mecânico exemplo,199.90,15.99,Cancelado,setup
+SP-0004,2026-12-11 18:02,SSD 1TB exemplo,329.90,13.20,Concluído,bugdepreco
+SP-0005,2026-12-11 18:05,Cabo exemplo,19.90,1.99,Concluído,

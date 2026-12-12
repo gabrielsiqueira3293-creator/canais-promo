@@ -1,0 +1,8 @@
+{
+  "_comentario": "modo: semi = vocês postam pelo painel (padrão). automatico = posta sozinho no WhatsApp pela Evolution API com o chip do robô (fase 2: leia a skill promo-automatico antes). O espelho no Telegram funciona nos dois modos.",
+  "modo": "semi",
+  "janela": ["08:00", "23:00"],
+  "intervalo_segundos": [40, 120],
+  "max_por_dia": 40,
+  "jid_teste": ""
+}

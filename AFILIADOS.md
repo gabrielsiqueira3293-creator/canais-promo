@@ -1,0 +1,19 @@
+# Contas de afiliado: o que cadastrar e onde pôr
+
+Nenhuma conta aprovada ainda, então todas as lojas estão desligadas em `promo/config/lojas.json`. O histórico de
+preço já pode ser montado. O post só sai quando a loja tiver conta (**post sem link de afiliado não sai nunca**).
+
+Cadastre de preferência com os canais já criados e com alguns posts: os programas pedem o link de onde você divulga.
+
+| ordem | loja | onde se cadastrar | o que me mandar depois / onde pôr |
+|---|---|---|---|
+| 1 | Mercado Livre | mercadolivre.com.br/l/afiliados-home | nada fixo: cada link sai do **Gerador de link** do painel e entra com `promo.py add <url> --link <link gerado>` |
+| 2 | Shopee | affiliate.shopee.com.br (depois peça a **Open API** no painel) | `SHOPEE_APP_ID` e `SHOPEE_SECRET` em `promo/.env` |
+| 3 | Amazon | associados.amazon.com.br | crie **3 IDs de rastreamento** (um por canal, ex.: `bugtech-20`, `bughw-20`, `bugsetup-20`) e ponha em `lojas.json → amazon → subids`. A conta fica provisória até as primeiras vendas qualificadas no prazo do programa |
+| 4 | KaBuM! (Awin) | conta de publisher em awin.com, depois peça entrada no programa da KaBuM! | seu ID de publisher no lugar de `SEU_ID_AWIN`; confira o `awinmid` da KaBuM! no painel (o modelo usa 17729) |
+| 5 | Terabyte | cliente em terabyteshop.com.br + pedido no Programa de Parceiros | gere um link no painel e me mande: eu copio o nome e o valor do parâmetro de parceiro |
+
+Ao ser aprovado numa loja: preencha o que a tabela diz, troque `"ativo": false` por `true` e rode
+`python3 promo/lib/promo.py verificar`. Ou só me diga "fui aprovado na Shopee" que eu faço.
+
+Chaves (Shopee, Telegram…) vão **só** no arquivo `promo/.env`, nunca no chat. Ele não vai para o git.

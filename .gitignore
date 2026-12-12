@@ -1,0 +1,7 @@
+# Chaves: nunca no git
+promo/.env
+# Regerados a cada dia (imagens dos cartões e painel)
+promo/fila/
+# Relatórios brutos baixados das lojas (os dados já entram no banco)
+promo/importar/
+__pycache__/

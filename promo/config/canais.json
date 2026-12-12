@@ -1,0 +1,235 @@
+{
+  "_comentario": "Um bloco por canal. 'categorias' usa os ids de promo/lib/categorias.py ('*' = todas). 'grupos' aceita hardware, setup, notebook, mobile, acessorios. 'rodadas' = horário: quantos posts. 'subid' = código do canal nos links (é o que diz no relatório da loja qual canal vendeu; só letras e números). 'link' = convite do canal no WhatsApp. Troque nome, cores e textos pelos de vocês.",
+  "canais": [
+    {
+      "id": "bug-de-preco",
+      "nome": "Bug de Preço Tech",
+      "tipo": "principal",
+      "descricao": "As ofertas de tecnologia mais fortes do dia, com o preço conferido no histórico. Sem spam: até 6 posts por dia.",
+      "categorias": [
+        "*"
+      ],
+      "excluir_categorias": [
+        "outros",
+        "acessorio"
+      ],
+      "nota_minima": 78,
+      "preco_min": 40,
+      "lojas": [
+        "*"
+      ],
+      "rodadas": {
+        "09:00": 1,
+        "12:30": 1,
+        "18:00": 2,
+        "21:00": 2
+      },
+      "subid": "bugdepreco",
+      "link": "",
+      "cor": "#B91C1C",
+      "cor_destaque": "#FDE047",
+      "emoji": "🚨",
+      "assinatura": "",
+      "cartao": true,
+      "telegram": {
+        "chat_id": ""
+      },
+      "whatsapp_jid": "",
+      "ativo": true
+    },
+    {
+      "id": "hardware",
+      "nome": "Bug de Preço Hardware",
+      "tipo": "nicho",
+      "descricao": "Placa de vídeo, processador, placa-mãe, memória, SSD, fonte e gabinete com preço abaixo do normal, conferido no histórico. Até 4 posts por dia.",
+      "categorias": [
+        "placa-de-video",
+        "processador",
+        "placa-mae",
+        "memoria-ram",
+        "ssd",
+        "hd",
+        "fonte",
+        "gabinete",
+        "cooler",
+        "pasta-termica",
+        "kit-upgrade",
+        "pc-pronto"
+      ],
+      "nota_minima": 55,
+      "preco_min": 30,
+      "lojas": [
+        "*"
+      ],
+      "rodadas": {
+        "09:00": 1,
+        "12:30": 1,
+        "18:00": 1,
+        "21:00": 1
+      },
+      "subid": "hardware",
+      "link": "",
+      "cor": "#0B1220",
+      "cor_destaque": "#22D3EE",
+      "emoji": "🎮",
+      "assinatura": "",
+      "cartao": true,
+      "telegram": {
+        "chat_id": ""
+      },
+      "whatsapp_jid": "",
+      "ativo": true
+    },
+    {
+      "id": "setup",
+      "nome": "Bug de Preço Setup",
+      "tipo": "nicho",
+      "descricao": "Monitor, teclado, mouse, headset, cadeira e mesa para o setup, com preço conferido no histórico. Até 4 posts por dia.",
+      "categorias": [
+        "monitor",
+        "teclado",
+        "mouse",
+        "mousepad",
+        "headset",
+        "microfone",
+        "webcam",
+        "cadeira",
+        "mesa",
+        "iluminacao",
+        "suporte",
+        "controle",
+        "console"
+      ],
+      "nota_minima": 55,
+      "preco_min": 25,
+      "lojas": [
+        "*"
+      ],
+      "rodadas": {
+        "09:00": 1,
+        "12:30": 1,
+        "18:00": 1,
+        "21:00": 1
+      },
+      "subid": "setup",
+      "link": "",
+      "cor": "#1E1B4B",
+      "cor_destaque": "#A3E635",
+      "emoji": "⌨️",
+      "assinatura": "",
+      "cartao": true,
+      "telegram": {
+        "chat_id": ""
+      },
+      "whatsapp_jid": "",
+      "ativo": true
+    },
+    {
+      "id": "notebooks",
+      "nome": "Notebook e PC em Oferta",
+      "tipo": "nicho",
+      "descricao": "Notebook gamer, notebook para trabalho e estudo, PC pronto e kit upgrade com preço abaixo do normal.",
+      "categorias": [
+        "notebook",
+        "pc-pronto",
+        "kit-upgrade"
+      ],
+      "nota_minima": 55,
+      "preco_min": 800,
+      "lojas": [
+        "*"
+      ],
+      "rodadas": {
+        "12:30": 1,
+        "18:00": 1,
+        "21:00": 1
+      },
+      "subid": "notebooks",
+      "link": "",
+      "cor": "#111827",
+      "cor_destaque": "#FBBF24",
+      "emoji": "💻",
+      "assinatura": "",
+      "cartao": true,
+      "telegram": {
+        "chat_id": ""
+      },
+      "whatsapp_jid": "",
+      "ativo": false
+    },
+    {
+      "id": "mobile",
+      "nome": "Celular em Oferta",
+      "tipo": "nicho",
+      "descricao": "Celular, tablet, fone sem fio e smartwatch com o menor preço conferido.",
+      "categorias": [
+        "celular",
+        "tablet",
+        "smartwatch",
+        "fone",
+        "caixa-de-som"
+      ],
+      "nota_minima": 55,
+      "preco_min": 60,
+      "lojas": [
+        "*"
+      ],
+      "rodadas": {
+        "12:30": 1,
+        "18:00": 1,
+        "21:00": 1
+      },
+      "subid": "mobile",
+      "link": "",
+      "cor": "#0F172A",
+      "cor_destaque": "#F472B6",
+      "emoji": "📱",
+      "assinatura": "",
+      "cartao": true,
+      "telegram": {
+        "chat_id": ""
+      },
+      "whatsapp_jid": "",
+      "ativo": false
+    },
+    {
+      "id": "achadinhos",
+      "nome": "Achadinhos Tech",
+      "tipo": "nicho",
+      "descricao": "Achados baratos para o setup: cabo, hub, suporte, LED, mousepad, pendrive e acessórios.",
+      "categorias": [
+        "carregador",
+        "pendrive-cartao",
+        "ssd-externo",
+        "acessorio",
+        "suporte",
+        "iluminacao",
+        "mousepad",
+        "roteador"
+      ],
+      "nota_minima": 45,
+      "preco_max": 250,
+      "lojas": [
+        "*"
+      ],
+      "rodadas": {
+        "09:00": 1,
+        "12:30": 1,
+        "18:00": 1,
+        "21:00": 1
+      },
+      "subid": "achadinhos",
+      "link": "",
+      "cor": "#7C2D12",
+      "cor_destaque": "#FDBA74",
+      "emoji": "🔎",
+      "assinatura": "",
+      "cartao": true,
+      "telegram": {
+        "chat_id": ""
+      },
+      "whatsapp_jid": "",
+      "ativo": false
+    }
+  ]
+}

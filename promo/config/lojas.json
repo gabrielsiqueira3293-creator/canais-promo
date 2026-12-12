@@ -1,0 +1,70 @@
+{
+  "_comentario": "Uma conta de afiliado por loja. Troque todo SEU_... pelo valor do painel de vocês. modo: tag (parâmetros no link), modelo (link montado a partir de um modelo), api (Shopee/AliExpress geram o link pela API) ou manual (vocês colam o link gerado no painel da loja). 'subids' = código de cada canal NESTA loja (Amazon: um ID de rastreamento por canal; AliExpress: um tracking_id por canal). Canal fora da lista usa o 'subid' de canais.json. 'confianca' (0 a 10) entra na nota da curadoria. Detalhes de cada programa: skill promo-setup → references/lojas.md.",
+  "lojas": {
+    "amazon": {
+      "ativo": false,
+      "programa": "Amazon Associados (associados.amazon.com.br)",
+      "modo": "tag",
+      "parametros": {
+        "tag": "{subid}"
+      },
+      "subids": {
+        "bug-de-preco": "SEU_ID_BUGDEPRECO-20",
+        "hardware": "SEU_ID_HARDWARE-20",
+        "setup": "SEU_ID_SETUP-20"
+      },
+      "confianca": 9
+    },
+    "kabum": {
+      "ativo": false,
+      "programa": "KaBuM! Afiliados pela Awin (awin.com) — confira o awinmid no painel da Awin",
+      "modo": "modelo",
+      "modelo": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=SEU_ID_AWIN&clickref={subid}&ued={url_codificada}",
+      "encurtar": false,
+      "confianca": 9
+    },
+    "terabyte": {
+      "ativo": false,
+      "programa": "Programa de Parceiros Terabyte (terabyteshop.com.br/site/regras-programa-de-parceiros) — copie o parâmetro de parceiro de um link gerado no painel",
+      "modo": "tag",
+      "parametros": {
+        "SEU_PARAMETRO": "SEU_CODIGO_PARCEIRO"
+      },
+      "confianca": 9
+    },
+    "mercadolivre": {
+      "ativo": false,
+      "programa": "Mercado Livre Afiliados e Criadores (Ferramentas → Gerador de link). Sem API oficial de link: use o link gerado no painel (modo manual)",
+      "modo": "manual",
+      "confianca": 7
+    },
+    "shopee": {
+      "ativo": false,
+      "programa": "Shopee Afiliados (affiliate.shopee.com.br) — Open API: SHOPEE_APP_ID e SHOPEE_SECRET em promo/.env",
+      "modo": "api",
+      "confianca": 5
+    },
+    "aliexpress": {
+      "ativo": false,
+      "programa": "AliExpress Portals (portals.aliexpress.com) — app de afiliado no Open Platform: ALIEXPRESS_APP_KEY e ALIEXPRESS_APP_SECRET",
+      "modo": "api",
+      "subids": {
+        "achadinhos": "SEU_TRACKING_ACHADINHOS"
+      },
+      "confianca": 4
+    },
+    "pichau": {
+      "ativo": false,
+      "programa": "Pichau — confirme se há programa de afiliados ativo e como o link é gerado; até lá, modo manual",
+      "modo": "manual",
+      "confianca": 8
+    },
+    "magalu": {
+      "ativo": false,
+      "programa": "Parceiro Magalu (sua loja no Magazine Você) — link gerado no app/painel do Parceiro",
+      "modo": "manual",
+      "confianca": 8
+    }
+  },
+  "_situacao": "Nenhuma conta de afiliado aprovada ainda: todas as lojas estão desligadas. A coleta e o histórico de preço já funcionam; o post só sai quando a loja tiver conta. Ordem sugerida de cadastro: mercadolivre, shopee, amazon, kabum (Awin), terabyte. Ao ser aprovado: troque os SEU_... e ponha \"ativo\": true."
+}
