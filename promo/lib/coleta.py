@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import io
 import re
+import time
 import unicodedata
 from datetime import timedelta
 from pathlib import Path
@@ -156,7 +157,12 @@ def reler_vigiados(con, limite: int = 200) -> list[str]:
     """Relê a página de cada produto vigiado (lojas sem API). Devolve os erros, um por produto."""
     from fontes import pagina
     erros = []
-    for p in con.execute("SELECT * FROM produtos WHERE vigiar = 1 ORDER BY atualizado LIMIT ?", (limite,)).fetchall():
+    # pausa entre leituras (segundos): ler dezenas de páginas em sequência rápida é o que faz a loja bloquear
+    pausa = float(config.env("PROMO_PAUSA") or 2.5)
+    for i, p in enumerate(con.execute("SELECT * FROM produtos WHERE vigiar = 1 ORDER BY atualizado LIMIT ?",
+                                      (limite,)).fetchall()):
+        if i and pausa > 0 and p["loja"] not in ("127.0.0.1", "localhost"):
+            time.sleep(pausa)
         try:
             of = pagina.ler(p["url"])
             of["url_afiliado"] = p["url_afiliado"]
