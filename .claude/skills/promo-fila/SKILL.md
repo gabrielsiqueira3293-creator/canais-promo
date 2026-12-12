@@ -85,7 +85,7 @@ python3 promo/lib/promo.py telegram espelho                  # publica nos canai
 |---|---|
 | fila vazia | sem ofertas aprovadas válidas: `promo.py ofertas --status aprovada`; rode `dia` ou entre ofertas |
 | "sem link de afiliado" | preencha a loja em `lojas.json` ou entre o link com `add --link` |
-| cartão sem foto | a loja bloqueou a imagem; o cartão sai com o nome da categoria (pode usar a foto da loja na mão) |
-| sem cartão | Pillow não instalado (`pip install pillow`) ou `"cartao": false` no canal |
+| cartão no lugar da foto | a loja bloqueou a imagem; o cartão sai com o nome da categoria (pode usar a foto da loja na mão) |
+| sem imagem | Pillow não instalado (`pip install pillow`) ou `"imagem": null` no canal |
 | copiar imagem não funciona | navegador sem permissão de área de transferência: use Baixar imagem e arraste para o WhatsApp |
 | oferta acabou depois de postar | apague o post no canal (⋮ → apagar) ou responda com "encerrada"; registre com `postado` mesmo assim |

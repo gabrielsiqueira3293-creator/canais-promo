@@ -1,5 +1,5 @@
 {
-  "_comentario": "Um bloco por canal. 'categorias' usa os ids de promo/lib/categorias.py ('*' = todas). 'grupos' aceita hardware, setup, notebook, mobile, acessorios. 'rodadas' = horário: quantos posts. 'subid' = código do canal nos links (é o que diz no relatório da loja qual canal vendeu; só letras e números). 'link' = convite do canal no WhatsApp. Troque nome, cores e textos pelos de vocês.",
+  "_comentario": "Um bloco por canal. 'categorias' usa os ids de promo/lib/categorias.py ('*' = todas). 'grupos' aceita hardware, setup, notebook, mobile, acessorios. 'rodadas' = horário: quantos posts. 'subid' = código do canal nos links (é o que diz no relatório da loja qual canal vendeu; só letras e números). 'link' = convite do canal no WhatsApp. 'estilo': curto (chamada + produto + preço + parcelas) ou completo. 'imagem': foto (foto do produto inteira), cartao (cartão na cor do canal) ou null. Troque nome, cores e textos pelos de vocês.",
   "canais": [
     {
       "id": "bug-de-preco",
@@ -18,7 +18,8 @@
       "cor_destaque": "#FDE047",
       "emoji": "🚨",
       "assinatura": "",
-      "cartao": true,
+      "estilo": "curto",
+      "imagem": "foto",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -39,7 +40,8 @@
       "cor_destaque": "#22D3EE",
       "emoji": "🎮",
       "assinatura": "",
-      "cartao": true,
+      "estilo": "curto",
+      "imagem": "foto",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -60,7 +62,8 @@
       "cor_destaque": "#A3E635",
       "emoji": "⌨️",
       "assinatura": "",
-      "cartao": true,
+      "estilo": "curto",
+      "imagem": "foto",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -81,7 +84,8 @@
       "cor_destaque": "#FBBF24",
       "emoji": "💻",
       "assinatura": "",
-      "cartao": true,
+      "estilo": "curto",
+      "imagem": "foto",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -102,7 +106,8 @@
       "cor_destaque": "#F472B6",
       "emoji": "📱",
       "assinatura": "",
-      "cartao": true,
+      "estilo": "curto",
+      "imagem": "foto",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -123,7 +128,8 @@
       "cor_destaque": "#FDBA74",
       "emoji": "🔎",
       "assinatura": "",
-      "cartao": true,
+      "estilo": "curto",
+      "imagem": "foto",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true

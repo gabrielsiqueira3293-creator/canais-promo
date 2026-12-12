@@ -108,12 +108,21 @@ def montar(con, dia: str | None = None, refazer: bool = False) -> dict:
     return {"dia": dia, "criados": criados, "avisos": avisos, "painel": str(arq)}
 
 
+def tipo_imagem(canal: dict) -> str | None:
+    """'foto' (padrão: foto do produto inteira), 'cartao' (cartão com a cor do canal) ou None (sem imagem própria).
+    Configs antigas sem "imagem" seguem o campo "cartao"."""
+    if "imagem" in canal:
+        return canal["imagem"] or None
+    return "cartao" if canal.get("cartao", True) else None
+
+
 def gerar_cartoes(con, dia: str) -> None:
     for p in con.execute("SELECT * FROM posts WHERE substr(rodada,1,10) = ? AND status = 'fila'", (dia,)).fetchall():
         canal = config.canal(p["canal"])
-        if not canal.get("cartao", True):
+        modo = tipo_imagem(canal)
+        if not modo:
             continue
-        destino = pasta_dia(dia) / "cartoes" / f"{p['id']}-{p['canal']}.png"
+        destino = pasta_dia(dia) / "cartoes" / f"{p['id']}-{p['canal']}.{'jpg' if modo == 'foto' else 'png'}"
         if p["imagem"] and Path(p["imagem"]).exists():
             continue
         o = con.execute("SELECT * FROM ofertas WHERE id = ?", (p["oferta_id"],)).fetchone()
@@ -121,7 +130,11 @@ def gerar_cartoes(con, dia: str) -> None:
         dados = posts.dados_do_post(prod, o, p["canal"], "")
         dados["imagem"] = prod["imagem"]
         dados["titulo_curto"] = p["titulo"]
-        if cartao.gerar(dados, canal, destino):
+        feito = cartao.foto(dados, destino) if modo == "foto" else None
+        if not feito:  # sem foto da loja (ou modo cartão): cartão com a cor do canal
+            destino = destino.with_suffix(".png")
+            feito = cartao.gerar(dados, canal, destino)
+        if feito:
             con.execute("UPDATE posts SET imagem = ? WHERE id = ?", (str(destino), p["id"]))
     con.commit()
 

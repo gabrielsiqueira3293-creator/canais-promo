@@ -30,12 +30,13 @@
       "cor_destaque": "#FDE047",
       "emoji": "🚨",
       "assinatura": "",
-      "cartao": true,
       "telegram": {
         "chat_id": ""
       },
       "whatsapp_jid": "",
-      "ativo": true
+      "ativo": true,
+      "estilo": "curto",
+      "imagem": "foto"
     },
     {
       "id": "hardware",
@@ -73,12 +74,13 @@
       "cor_destaque": "#22D3EE",
       "emoji": "🎮",
       "assinatura": "",
-      "cartao": true,
       "telegram": {
         "chat_id": ""
       },
       "whatsapp_jid": "",
-      "ativo": true
+      "ativo": true,
+      "estilo": "curto",
+      "imagem": "foto"
     },
     {
       "id": "setup",
@@ -117,12 +119,13 @@
       "cor_destaque": "#A3E635",
       "emoji": "⌨️",
       "assinatura": "",
-      "cartao": true,
       "telegram": {
         "chat_id": ""
       },
       "whatsapp_jid": "",
-      "ativo": true
+      "ativo": true,
+      "estilo": "curto",
+      "imagem": "foto"
     },
     {
       "id": "notebooks",
@@ -150,12 +153,13 @@
       "cor_destaque": "#FBBF24",
       "emoji": "💻",
       "assinatura": "",
-      "cartao": true,
       "telegram": {
         "chat_id": ""
       },
       "whatsapp_jid": "",
-      "ativo": false
+      "ativo": false,
+      "estilo": "curto",
+      "imagem": "foto"
     },
     {
       "id": "mobile",
@@ -185,12 +189,13 @@
       "cor_destaque": "#F472B6",
       "emoji": "📱",
       "assinatura": "",
-      "cartao": true,
       "telegram": {
         "chat_id": ""
       },
       "whatsapp_jid": "",
-      "ativo": false
+      "ativo": false,
+      "estilo": "curto",
+      "imagem": "foto"
     },
     {
       "id": "achadinhos",
@@ -224,12 +229,13 @@
       "cor_destaque": "#FDBA74",
       "emoji": "🔎",
       "assinatura": "",
-      "cartao": true,
       "telegram": {
         "chat_id": ""
       },
       "whatsapp_jid": "",
-      "ativo": false
+      "ativo": false,
+      "estilo": "curto",
+      "imagem": "foto"
     }
   ]
 }

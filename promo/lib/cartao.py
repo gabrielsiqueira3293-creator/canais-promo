@@ -1,4 +1,5 @@
-"""Cartão da oferta (1080×1080 PNG) com a identidade do canal: foto do produto, selo, nome, preço e loja.
+"""Imagem do post. Estilo "foto" (padrão): a foto do produto inteira num quadrado branco. Estilo "cartao": cartão
+1080×1080 com a identidade do canal (foto do produto, selo, nome, preço e loja).
 
 Precisa de Pillow (pip install pillow). Sem Pillow, o post usa a foto original do produto.
 A foto do produto é baixada da loja; se falhar, o cartão sai com o nome da categoria no lugar.
@@ -68,6 +69,26 @@ def baixar_imagem(url: str | None):
         return img.convert("RGBA")
     except Exception:  # noqa: BLE001 — imagem quebrada não derruba o post
         return None
+
+
+def foto(dados: dict, saida: Path, lado: int = L) -> Path | None:
+    """Imagem do post no estilo "foto": só a foto do produto, inteira, centralizada num quadrado branco (sem moldura,
+    sem texto). É o que ocupa a tela toda no WhatsApp; preço e nome vão na legenda."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    img = baixar_imagem(dados.get("imagem"))
+    if img is None:
+        return None
+    margem = int(lado * 0.04)
+    escala = min((lado - 2 * margem) / img.width, (lado - 2 * margem) / img.height)
+    img = img.resize((max(1, round(img.width * escala)), max(1, round(img.height * escala))), Image.LANCZOS)
+    fundo = Image.new("RGB", (lado, lado), (255, 255, 255))
+    fundo.paste(img, ((lado - img.width) // 2, (lado - img.height) // 2), img)
+    saida.parent.mkdir(parents=True, exist_ok=True)
+    fundo.save(saida, quality=92)
+    return saida
 
 
 def gerar(dados: dict, canal: dict, saida: Path) -> Path | None:

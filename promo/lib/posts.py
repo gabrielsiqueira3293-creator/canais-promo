@@ -76,6 +76,53 @@ def titulo_curto(titulo: str, limite: int = 70) -> str:
 
 
 def montar(post: dict, canal: dict) -> str:
+    """Texto do post no estilo do canal: "curto" (padrão: chamada + produto + preço + parcelas) ou "completo"."""
+    if canal.get("estilo", "curto") == "curto":
+        return montar_curto(post, canal)
+    return montar_completo(post, canal)
+
+
+def montar_curto(post: dict, canal: dict) -> str:
+    """Legenda curta para ir embaixo da foto inteira do produto:
+
+        *CHAMADA EM CAIXA ALTA*
+
+        ✅ Nome do produto
+        🔥 ~R$ 1.199,99~ POR *R$ 999,99* no PIX
+        💳 em até 10x de R$ 105,26 sem juros
+        📉 Menor preço em 30 dias
+
+        🛒 KaBuM!: <link>
+        _Link de afiliado · preço de 12/12 às 14:31_
+    Cupom, frete grátis, riscado e selo só aparecem quando existem (o riscado vem da curadoria: preço real)."""
+    nome = post.get("titulo_curto") or titulo_curto(post["titulo"])
+    chamada = post.get("gancho") or (GANCHOS.get(post["categoria"]) if canal.get("gancho_reserva", True) else None)
+    linhas = []
+    if chamada:
+        linhas += [f"*{chamada.strip().rstrip('.!').upper()}*", ""]
+    linhas.append(f"✅ {nome}")
+    rotulo = post.get("rotulo_preco") or "à vista"
+    riscado = post.get("riscado") if post.get("riscado") and post["riscado"] > post["preco"] * 1.02 else None
+    preco = f"*{brl(post['preco'])}* {rotulo}".rstrip()
+    linhas.append(f"🔥 ~{brl(riscado)}~ POR {preco}" if riscado else f"🔥 POR {preco}")
+    if post.get("parcelas"):
+        linhas.append(f"💳 em até {post['parcelas']}")
+    if post.get("cupom"):
+        linhas.append(f"🎟️ Cupom *{post['cupom']}*")
+    if post.get("frete_gratis"):
+        linhas.append("🚚 Frete grátis")
+    if post.get("selo") and not post["selo"].startswith("-"):
+        linhas.append(f"📉 {post['selo']}")
+    linhas += ["", f"🛒 {links.nome_loja(post['loja'])}: {post['link']}"]
+    if canal.get("assinatura"):
+        linhas += ["", canal["assinatura"]]
+    aviso = canal.get("aviso_curto") or "Link de afiliado"
+    hora = _hora_do_preco(post.get("conferido")) if canal.get("mostrar_hora_preco", True) else ""
+    linhas.append(f"_{aviso} · preço de {hora}_" if hora else f"_{aviso}_")
+    return "\n".join(linhas).strip()
+
+
+def montar_completo(post: dict, canal: dict) -> str:
     """post: titulo, categoria, preco, riscado, parcelas, cupom, frete_gratis, selo, link, loja, gancho."""
     emoji = canal.get("emoji_por_categoria", True) and categorias.emoji(post["categoria"]) or canal.get("emoji", "🔥")
     nome = post.get("titulo_curto") or titulo_curto(post["titulo"])
