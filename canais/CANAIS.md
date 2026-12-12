@@ -5,9 +5,9 @@ Crie os canais no **celular, no número principal** (ele fica como dono): WhatsA
 Fotos de perfil em `canais/fotos/` (feitas para o recorte redondo do WhatsApp).
 
 Links dos canais:
-- Bug de Preço Tech: https://whatsapp.com/channel/0029Vb9jO4V89infHRsNXg1n
+- Bug de Preço Tech: https://whatsapp.com/channel/0029VbAAxF0HwXb7vWbWuc22
 - Bug de Preço Hardware: https://whatsapp.com/channel/0029Vb9BKhbLikgDjtrF1G1b
-- Bug de Preço Setup: https://whatsapp.com/channel/0029VbAAxF0HwXb7vWbWuc22
+- Bug de Preço Setup: https://whatsapp.com/channel/0029Vb9jO4V89infHRsNXg1n
 
 ---
 
@@ -30,7 +30,7 @@ Aqui só entra oferta de tecnologia com preço abaixo do normal, conferido no no
 ⏰ Horários: 9h, 12h30, 18h e 21h.
 🔔 Ative as notificações (sininho) para não perder as relâmpago.
 🎮 Peças de PC: https://whatsapp.com/channel/0029Vb9BKhbLikgDjtrF1G1b
-⌨️ Periféricos e mesa: https://whatsapp.com/channel/0029VbAAxF0HwXb7vWbWuc22
+⌨️ Periféricos e mesa: https://whatsapp.com/channel/0029Vb9jO4V89infHRsNXg1n
 _Links de afiliado: você paga o mesmo e ajuda o canal._
 ```
 
@@ -54,7 +54,7 @@ Placa de vídeo, processador, placa-mãe, memória, SSD, fonte e gabinete, só c
 ⏰ Horários: 9h, 12h30, 18h e 21h.
 🔔 Ative o sininho: preço de placa de vídeo bom dura pouco.
 📲 Mande para quem está montando PC: https://whatsapp.com/channel/0029Vb9BKhbLikgDjtrF1G1b
-🚨 As melhores do dia: https://whatsapp.com/channel/0029Vb9jO4V89infHRsNXg1n
+🚨 As melhores do dia: https://whatsapp.com/channel/0029VbAAxF0HwXb7vWbWuc22
 _Links de afiliado: você paga o mesmo e ajuda o canal._
 ```
 
@@ -77,8 +77,8 @@ Os links são de afiliado: o preço é o mesmo pra você e o canal ganha uma com
 Monitor, teclado, mouse, headset, cadeira e mesa, só com preço abaixo do normal.
 ⏰ Horários: 9h, 12h30, 18h e 21h.
 🔔 Ative o sininho para não perder as relâmpago.
-📲 Mande para quem está montando o setup: https://whatsapp.com/channel/0029VbAAxF0HwXb7vWbWuc22
-🚨 As melhores do dia: https://whatsapp.com/channel/0029Vb9jO4V89infHRsNXg1n
+📲 Mande para quem está montando o setup: https://whatsapp.com/channel/0029Vb9jO4V89infHRsNXg1n
+🚨 As melhores do dia: https://whatsapp.com/channel/0029VbAAxF0HwXb7vWbWuc22
 _Links de afiliado: você paga o mesmo e ajuda o canal._
 ```
 
