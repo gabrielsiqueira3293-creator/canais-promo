@@ -122,6 +122,56 @@ def _busca_next(no, profundidade=0) -> dict:
     return {}
 
 
+def _acha(no, teste, profundidade=0):
+    """Primeiro dicionário do JSON que passa no teste (busca em profundidade, limitada)."""
+    if profundidade > 14:
+        return None
+    if isinstance(no, dict):
+        if teste(no):
+            return no
+        filhos = no.values()
+    elif isinstance(no, list):
+        filhos = no[:80]
+    else:
+        return None
+    for v in filhos:
+        r = _acha(v, teste, profundidade + 1)
+        if r is not None:
+            return r
+    return None
+
+
+def _complemento_next(html: str, of: dict) -> None:
+    """Lojas em Next.js (ex.: KaBuM!) guardam no __NEXT_DATA__ o que o JSON-LD não diz: o preço no PIX separado do
+    preço no cartão, o preço antigo e o parcelamento. Completa a oferta sem trocar o produto lido."""
+    m = RE_NEXT.search(html)
+    if not m:
+        return
+    try:
+        dados = json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return
+    alvo = _acha(dados, lambda d: isinstance(d.get("prices"), dict) and "priceWithDiscount" in d["prices"])
+    if not alvo:
+        return
+    pr = alvo["prices"]
+    cheio, pix, antigo = numero(pr.get("price")), numero(pr.get("priceWithDiscount")), numero(pr.get("oldPrice"))
+    if cheio and pix and pix < cheio - 0.01:
+        of["preco"], of["preco_pix"] = cheio, pix
+    elif pix or cheio:
+        of["preco"] = pix or cheio
+    if antigo and antigo > (of["preco"] or 0) + 0.01:
+        of["preco_de"] = antigo
+    inst = alvo.get("installment") if isinstance(alvo.get("installment"), dict) else \
+        _acha(dados, lambda d: isinstance(d.get("installment"), int) and "amount" in d) or {}
+    n, valor = inst.get("installment"), numero(inst.get("amount"))
+    if isinstance(n, int) and n > 1 and valor:
+        reais = f"{valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        of["parcelas"] = f"{n}x de R$ {reais}" + (" sem juros" if inst.get("hasFee") is False else "")
+    if alvo.get("available") is False:
+        of["disponivel"] = False
+
+
 def ler_html(html: str, url: str) -> dict:
     of = oferta_vazia(url=links.limpar(url), loja=links.loja_de(url), fonte="pagina")
     for bloco in RE_LD.findall(html):
@@ -144,6 +194,7 @@ def ler_html(html: str, url: str) -> dict:
                 break
         if of["preco"]:
             break
+    _complemento_next(html, of)
     metas = _metas(html)
     if not of["preco"]:
         for k in ("product:price:amount", "og:price:amount", "price", "product:sale_price:amount"):
