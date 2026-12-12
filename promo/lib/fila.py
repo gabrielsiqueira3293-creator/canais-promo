@@ -92,8 +92,11 @@ def montar(con, dia: str | None = None, refazer: bool = False) -> dict:
             produto = con.execute("SELECT * FROM produtos WHERE id = ?", (o["produto_id"],)).fetchone()
             link, como = link_do_canal(con, produto, canal["id"])
             if not link:
-                avisos.append(f"{canal['id']}: sem link de afiliado para '{produto['titulo'][:50]}' ({como})")
-                continue
+                if config.regras().get("link_faltando") != "espaco":
+                    avisos.append(f"{canal['id']}: sem link de afiliado para '{produto['titulo'][:50]}' ({como})")
+                    continue
+                avisos.append(f"{canal['id']}: '{produto['titulo'][:50]}' sai com o espaço do link: cole o link na hora")
+                link = ""
             dados = posts.dados_do_post(produto, o, canal["id"], link)
             texto = posts.montar(dados, canal)
             con.execute("INSERT INTO posts (oferta_id, produto_id, canal, rodada, texto, status) VALUES (?,?,?,?,?, 'fila')",
@@ -109,7 +112,8 @@ def montar(con, dia: str | None = None, refazer: bool = False) -> dict:
 
 
 def tipo_imagem(canal: dict) -> str | None:
-    """'foto' (padrão: foto do produto inteira), 'cartao' (cartão com a cor do canal) ou None (sem imagem própria).
+    """'original' (foto do site da loja sem edição), 'foto' (foto num quadrado branco), 'cartao' (cartão com a cor do
+    canal) ou None (sem imagem). O modelo usa 'original'.
     Configs antigas sem "imagem" seguem o campo "cartao"."""
     if "imagem" in canal:
         return canal["imagem"] or None
@@ -122,7 +126,7 @@ def gerar_cartoes(con, dia: str) -> None:
         modo = tipo_imagem(canal)
         if not modo:
             continue
-        destino = pasta_dia(dia) / "cartoes" / f"{p['id']}-{p['canal']}.{'jpg' if modo == 'foto' else 'png'}"
+        destino = pasta_dia(dia) / "cartoes" / f"{p['id']}-{p['canal']}.png"
         if p["imagem"] and Path(p["imagem"]).exists():
             continue
         o = con.execute("SELECT * FROM ofertas WHERE id = ?", (p["oferta_id"],)).fetchone()
@@ -130,12 +134,15 @@ def gerar_cartoes(con, dia: str) -> None:
         dados = posts.dados_do_post(prod, o, p["canal"], "")
         dados["imagem"] = prod["imagem"]
         dados["titulo_curto"] = p["titulo"]
-        feito = cartao.foto(dados, destino) if modo == "foto" else None
+        feito = None
+        if modo == "original":
+            feito = cartao.original(dados, destino)
+        elif modo == "foto":
+            feito = cartao.foto(dados, destino.with_suffix(".jpg"))
         if not feito:  # sem foto da loja (ou modo cartão): cartão com a cor do canal
-            destino = destino.with_suffix(".png")
-            feito = cartao.gerar(dados, canal, destino)
+            feito = cartao.gerar(dados, canal, destino.with_suffix(".png"))
         if feito:
-            con.execute("UPDATE posts SET imagem = ? WHERE id = ?", (str(destino), p["id"]))
+            con.execute("UPDATE posts SET imagem = ? WHERE id = ?", (str(feito), p["id"]))
     con.commit()
 
 

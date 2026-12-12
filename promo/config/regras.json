@@ -7,7 +7,8 @@
   "queda_extra_para_repetir": 0.05,
   "max_canais_por_oferta": 2,
   "riscado_exige_historico_dias": 7,
-  "desconfiar_preco_de_acima": 1.30,
+  "desconfiar_preco_de_acima": 1.3,
   "validade_oferta_horas": 12,
-  "encurtador": "isgd"
+  "encurtador": "isgd",
+  "link_faltando": "espaco"
 }

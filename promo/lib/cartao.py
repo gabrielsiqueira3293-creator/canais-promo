@@ -1,4 +1,5 @@
-"""Imagem do post. Estilo "foto" (padrão): a foto do produto inteira num quadrado branco. Estilo "cartao": cartão
+"""Imagem do post. Estilo "original" (padrão): a foto do site da loja, sem edição. "foto": a foto centralizada num
+quadrado branco. "cartao": cartão
 1080×1080 com a identidade do canal (foto do produto, selo, nome, preço e loja).
 
 Precisa de Pillow (pip install pillow). Sem Pillow, o post usa a foto original do produto.
@@ -69,6 +70,40 @@ def baixar_imagem(url: str | None):
         return img.convert("RGBA")
     except Exception:  # noqa: BLE001 — imagem quebrada não derruba o post
         return None
+
+
+def original(dados: dict, saida: Path) -> Path | None:
+    """Imagem do post no estilo "original" (padrão): a foto do produto exatamente como está no site da loja, o mesmo
+    arquivo, sem margem, recorte nem redimensionamento. Só converte para JPEG se a loja servir um formato que o
+    WhatsApp não manda como foto (WebP, AVIF...). `saida` define a pasta e o nome; a extensão segue o arquivo."""
+    url = dados.get("imagem")
+    if not url:
+        return None
+    try:
+        if url.startswith(("http://", "https://")):
+            from fontes import baixar
+            bruto = baixar(url, tempo=20)
+        else:
+            bruto = Path(url).read_bytes()
+    except Exception:  # noqa: BLE001 — sem foto, o post usa o cartão
+        return None
+    saida.parent.mkdir(parents=True, exist_ok=True)
+    if bruto[:3] == b"\xff\xd8\xff":
+        destino = saida.with_suffix(".jpg")
+    elif bruto[:8] == b"\x89PNG\r\n\x1a\n":
+        destino = saida.with_suffix(".png")
+    else:
+        try:
+            from PIL import Image
+            img = Image.open(io.BytesIO(bruto))
+            img.load()
+        except Exception:  # noqa: BLE001 — não é imagem (página de bloqueio, por exemplo)
+            return None
+        destino = saida.with_suffix(".jpg")
+        img.convert("RGB").save(destino, quality=95)
+        return destino
+    destino.write_bytes(bruto)
+    return destino
 
 
 def foto(dados: dict, saida: Path, lado: int = L) -> Path | None:

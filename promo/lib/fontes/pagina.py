@@ -170,6 +170,14 @@ def _complemento_next(html: str, of: dict) -> None:
         of["parcelas"] = f"{n}x de R$ {reais}" + (" sem juros" if inst.get("hasFee") is False else "")
     if alvo.get("available") is False:
         of["disponivel"] = False
+    # a mesma foto principal no maior tamanho que a loja oferece (KaBuM!: p < m < g < gg)
+    medias = [m for m in alvo.get("medias") or [] if isinstance(m, dict) and isinstance(m.get("images"), dict)]
+    if medias:
+        tamanhos = medias[0]["images"]
+        for k in ("original", "gg", "g", "m"):
+            if isinstance(tamanhos.get(k), str) and tamanhos[k].startswith("http"):
+                of["imagem"] = tamanhos[k]
+                break
 
 
 def ler_html(html: str, url: str) -> dict:

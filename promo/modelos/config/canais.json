@@ -1,5 +1,5 @@
 {
-  "_comentario": "Um bloco por canal. 'categorias' usa os ids de promo/lib/categorias.py ('*' = todas). 'grupos' aceita hardware, setup, notebook, mobile, acessorios. 'rodadas' = horário: quantos posts. 'subid' = código do canal nos links (é o que diz no relatório da loja qual canal vendeu; só letras e números). 'link' = convite do canal no WhatsApp. 'estilo': curto (chamada + produto + preço + parcelas) ou completo. 'imagem': foto (foto do produto inteira), cartao (cartão na cor do canal) ou null. Troque nome, cores e textos pelos de vocês.",
+  "_comentario": "Um bloco por canal. 'categorias' usa os ids de promo/lib/categorias.py ('*' = todas). 'grupos' aceita hardware, setup, notebook, mobile, acessorios. 'rodadas' = horário: quantos posts. 'subid' = código do canal nos links (é o que diz no relatório da loja qual canal vendeu; só letras e números). 'link' = convite do canal no WhatsApp. 'estilo': curto (chamada + produto + preço + parcelas) ou completo. 'imagem': original (a foto do site da loja, sem edição), foto (a foto num quadrado branco), cartao (cartão na cor do canal) ou null. Troque nome, cores e textos pelos de vocês.",
   "canais": [
     {
       "id": "bug-de-preco",
@@ -19,7 +19,7 @@
       "emoji": "🚨",
       "assinatura": "",
       "estilo": "curto",
-      "imagem": "foto",
+      "imagem": "original",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -41,7 +41,7 @@
       "emoji": "🎮",
       "assinatura": "",
       "estilo": "curto",
-      "imagem": "foto",
+      "imagem": "original",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -63,7 +63,7 @@
       "emoji": "⌨️",
       "assinatura": "",
       "estilo": "curto",
-      "imagem": "foto",
+      "imagem": "original",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -85,7 +85,7 @@
       "emoji": "💻",
       "assinatura": "",
       "estilo": "curto",
-      "imagem": "foto",
+      "imagem": "original",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -107,7 +107,7 @@
       "emoji": "📱",
       "assinatura": "",
       "estilo": "curto",
-      "imagem": "foto",
+      "imagem": "original",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true
@@ -129,7 +129,7 @@
       "emoji": "🔎",
       "assinatura": "",
       "estilo": "curto",
-      "imagem": "foto",
+      "imagem": "original",
       "telegram": {"chat_id": ""},
       "whatsapp_jid": "",
       "ativo": true

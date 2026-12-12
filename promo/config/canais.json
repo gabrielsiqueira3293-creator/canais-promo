@@ -36,7 +36,9 @@
       "whatsapp_jid": "",
       "ativo": true,
       "estilo": "curto",
-      "imagem": "foto"
+      "imagem": "original",
+      "aviso_no_post": false,
+      "mostrar_hora_preco": false
     },
     {
       "id": "hardware",
@@ -80,7 +82,9 @@
       "whatsapp_jid": "",
       "ativo": true,
       "estilo": "curto",
-      "imagem": "foto"
+      "imagem": "original",
+      "aviso_no_post": false,
+      "mostrar_hora_preco": false
     },
     {
       "id": "setup",
@@ -125,7 +129,9 @@
       "whatsapp_jid": "",
       "ativo": true,
       "estilo": "curto",
-      "imagem": "foto"
+      "imagem": "original",
+      "aviso_no_post": false,
+      "mostrar_hora_preco": false
     },
     {
       "id": "notebooks",
@@ -159,7 +165,9 @@
       "whatsapp_jid": "",
       "ativo": false,
       "estilo": "curto",
-      "imagem": "foto"
+      "imagem": "original",
+      "aviso_no_post": false,
+      "mostrar_hora_preco": false
     },
     {
       "id": "mobile",
@@ -195,7 +203,9 @@
       "whatsapp_jid": "",
       "ativo": false,
       "estilo": "curto",
-      "imagem": "foto"
+      "imagem": "original",
+      "aviso_no_post": false,
+      "mostrar_hora_preco": false
     },
     {
       "id": "achadinhos",
@@ -235,7 +245,9 @@
       "whatsapp_jid": "",
       "ativo": false,
       "estilo": "curto",
-      "imagem": "foto"
+      "imagem": "original",
+      "aviso_no_post": false,
+      "mostrar_hora_preco": false
     }
   ]
 }

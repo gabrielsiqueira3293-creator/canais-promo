@@ -49,8 +49,8 @@ Fórmulas por objetivo, exemplos e o que é proibido em `references/copy.md`. O 
 
 Dois estilos, por canal em `canais.json`: `"estilo": "curto"` (padrão) ou `"completo"`.
 
-**Curto (padrão)**: a imagem é a **foto do produto inteira** (`"imagem": "foto"`, num quadrado branco, sem texto
-por cima) e a legenda é enxuta:
+**Curto (padrão)**: a imagem é a **foto do produto como está no site da loja** (`"imagem": "original"`: o mesmo
+arquivo, sem margem, recorte nem texto por cima) e a legenda é enxuta:
 ```
 *RODA TUDO EM FULL HD NO ULTRA*
 
@@ -83,10 +83,15 @@ _Link de afiliado: o preço é o mesmo pra você e o canal ganha uma comissão._
 Nos dois, cada linha só aparece se houver o dado (cupom, frete, riscado, selo). O riscado vem da curadoria (preço
 real), nunca digitado. Sem foto da loja, o post usa o cartão no lugar.
 
-Personalize por canal em `canais.json`: `imagem` (`foto`, `cartao` ou `null`), `assinatura` (ex.: "📲 Mais
+Personalize por canal em `canais.json`: `imagem` (`original`, `foto` = a foto num quadrado branco, `cartao` ou `null`), `assinatura` (ex.: "📲 Mais
 hardware: <link>"), `aviso_curto` / `aviso_afiliado` (pode encurtar, não pode tirar), e no completo `emoji`,
 `emoji_por_categoria` e `titulo_maiusculo`. A hora do preço sai da hora em que a oferta foi coletada e é
 atualizada pelo `conferir`; só desligue (`"mostrar_hora_preco": false`) em canal sem link da Amazon.
+
+**Aviso e link.** `"aviso_no_post": false` tira a linha "Link de afiliado" do post; nesse caso a descrição do canal
+tem de dizer que os links são de afiliado (o modelo da descrição já diz) e, para links da Amazon, confira se o
+programa exige o aviso em cada post. Sem link de afiliado ainda, `regras.json → "link_faltando": "espaco"` monta o
+post assim mesmo, terminando em `🛒 KaBuM!: [link]` para colar o link na hora (o padrão, `"pular"`, não monta).
 
 ## 5. Posts especiais (fora da fila automática)
 

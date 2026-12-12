@@ -28,6 +28,7 @@ import categorias
 import links
 
 AVISO_PADRAO = "_Link de afiliado: o preço é o mesmo pra você e o canal ganha uma comissão._"
+ESPACO_LINK = "[link]"  # lugar do link quando ele é colado à mão na hora de postar
 
 GANCHOS = {  # reserva quando o Claude não escreveu o gancho
     "placa-de-video": "Placa pra jogar pesado sem gastar além da conta.",
@@ -113,13 +114,21 @@ def montar_curto(post: dict, canal: dict) -> str:
         linhas.append("🚚 Frete grátis")
     if post.get("selo") and not post["selo"].startswith("-"):
         linhas.append(f"📉 {post['selo']}")
-    linhas += ["", f"🛒 {links.nome_loja(post['loja'])}: {post['link']}"]
+    linhas += ["", f"🛒 {links.nome_loja(post['loja'])}: {_link(post, canal)}"]
     if canal.get("assinatura"):
         linhas += ["", canal["assinatura"]]
-    aviso = canal.get("aviso_curto") or "Link de afiliado"
     hora = _hora_do_preco(post.get("conferido")) if canal.get("mostrar_hora_preco", True) else ""
-    linhas.append(f"_{aviso} · preço de {hora}_" if hora else f"_{aviso}_")
+    if canal.get("aviso_no_post", True):
+        aviso = canal.get("aviso_curto") or "Link de afiliado"
+        linhas.append(f"_{aviso} · preço de {hora}_" if hora else f"_{aviso}_")
+    elif hora:
+        linhas.append(f"_Preço de {hora}_")
     return "\n".join(linhas).strip()
+
+
+def _link(post: dict, canal: dict) -> str:
+    """O link de afiliado do canal ou, quando ele ainda não existe, o espaço para colar na hora de postar."""
+    return post.get("link") or canal.get("espaco_link") or ESPACO_LINK
 
 
 def montar_completo(post: dict, canal: dict) -> str:
@@ -144,14 +153,15 @@ def montar_completo(post: dict, canal: dict) -> str:
     if post.get("selo") and not post["selo"].startswith("-"):
         linhas.append(f"📉 {post['selo']}")
     linhas.append("")
-    linhas.append(f"🛒 {links.nome_loja(post['loja'])}: {post['link']}")
+    linhas.append(f"🛒 {links.nome_loja(post['loja'])}: {_link(post, canal)}")
     if canal.get("assinatura"):
         linhas += ["", canal["assinatura"]]
     linhas.append("")
     hora = _hora_do_preco(post.get("conferido"))
     if hora and canal.get("mostrar_hora_preco", True):
         linhas.append(f"_Preço conferido em {hora}; pode mudar a qualquer momento._")
-    linhas.append(canal.get("aviso_afiliado") or AVISO_PADRAO)
+    if canal.get("aviso_no_post", True):
+        linhas.append(canal.get("aviso_afiliado") or AVISO_PADRAO)
     return "\n".join(linhas).strip()
 
 
