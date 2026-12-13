@@ -16,18 +16,25 @@ Uma oferta só é boa comparada com o preço normal. Este passo junta as duas co
 **histórico de preço**. Toda entrada passa por `coleta.registrar()`, que classifica a categoria, grava o preço e
 abre uma oferta "nova" para a curadoria.
 
-## 1. As 6 portas de entrada
+## 1. As 7 portas de entrada
 
 | porta | quando usar | comando |
 |---|---|---|
 | **Varredura KaBuM!** | categorias inteiras e as páginas de promoção da KaBuM! (100 produtos por leitura, preço no PIX e no cartão, parcelas, foto, oferta relâmpago). Todo preço vai para o histórico; só vira oferta o que caiu desde a leitura anterior. Listas em `fontes.json → "kabum"`; parceiros do marketplace ficam fora por padrão | `promo.py coletar --so listas` |
+| **Radar do Telegram** | canais PÚBLICOS de promoção no Telegram (`t.me/s/<canal>`) como dica. Do post só entram o link e o preço anunciado; o produto é lido na loja (KaBuM!/Terabyte/Pichau pela página, Mercado Livre pelo perfil social do link curto: preço conferido) e vai para a curadoria com o NOSSO texto e o NOSSO link. Amazon e Shopee entram com o preço anunciado, marcadas "NÃO conferido" (conferir no celular antes de postar). Pula cupom, convite, post sem preço, loja desligada e o que está fora do nicho; lembra o último post lido de cada canal (`promo/dados/radar.json`). Canais e lojas em `fontes.json → "radar"` | `promo.py coletar --so radar` |
 | **Vigiados** | produtos-chave do nicho em lojas sem API (KaBuM!, Terabyte, Pichau, Amazon). Relidos todo dia: viram histórico e disparam oferta quando caem | `promo.py vigiar <url> [--alvo 1500]` e `promo.py coletar --so vigiados` |
 | **APIs** | Shopee e AliExpress: buscas por palavra-chave em `promo/config/fontes.json` | `promo.py coletar --so apis` |
 | **Link avulso** | a pessoa (ou o Claude, pesquisando) achou uma oferta | `promo.py add <url> [--preco --cupom --link --frete --parcelas]` |
 | **Planilha** | lista grande de uma vez (exportada de painel de afiliado, ou montada à mão) | `promo.py importar ofertas.csv` |
 | **Pesquisa do Claude** | faltou oferta para algum canal | pesquise (abaixo) e entre por `add` |
 
-`promo.py dia` já roda APIs + varredura + vigiados (o que a varredura acabou de ler não é relido de novo).
+`promo.py dia` já roda APIs + varredura + radar + vigiados (o que a varredura acabou de ler não é relido de novo).
+
+Radar, regras de convivência: nunca copiar o texto nem a imagem do outro canal (o post é nosso, a foto é a da
+loja); nunca ler grupo de WhatsApp com robô; nunca passar por bloqueio de site. O radar se identifica como
+`canal-promo-radar/1.0`. Para testar um canal novo: `python3 promo/lib/fontes/radar.py <canal> 24` (só mostra as
+dicas). Na curadoria, oferta do radar sem histórico nosso vale 40 pontos com preço conferido e 20 sem
+(`regras.json → radar_pontos_conferido / radar_pontos_sem_conferir`).
 Para achar o caminho de uma categoria nova da KaBuM!: abra a categoria no site e copie o caminho do endereço
 (ex.: `/perifericos/headset-gamer`); teste com `python3 promo/lib/fontes/kabum.py <caminho>`.
 

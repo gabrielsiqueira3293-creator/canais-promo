@@ -10,6 +10,8 @@ A nota vem principalmente do HISTÓRICO REAL de preço (gravado por nós), não 
   +25     bateu o preço-alvo que vocês definiram para um produto vigiado
   +5 cupom · +3 frete grátis · até 7 confiança da loja · até 10 procura da categoria · até 5 comissão
   +3      produto muito vendido (dado da API)
+  40 / 20 sem histórico, mas apontada por um canal do radar do Telegram: 40 com o preço conferido na loja, 20 sem
+          conferir (regras.json → radar_pontos_conferido / radar_pontos_sem_conferir)
 
 O preço riscado (~de~) só aparece quando existe histórico próprio de pelo menos N dias (regras.json →
 riscado_exige_historico_dias): ele é a mediana de 30 dias, nunca o "de" inflado da loja.
@@ -35,6 +37,8 @@ def avaliar(con, oferta, produto, regras: dict, cfg_loja: dict) -> dict:
     riscado, selo = None, None
     dias_hist = e90.get("dias_historico", 0)
     tem_hist = e30["n"] >= 3 and dias_hist >= regras["riscado_exige_historico_dias"]
+    extra = json.loads(oferta["extra"] or "{}")
+    radar = extra.get("radar")
 
     if tem_hist:
         ref = e30["mediana"]
@@ -67,6 +71,16 @@ def avaliar(con, oferta, produto, regras: dict, cfg_loja: dict) -> dict:
             pts -= 15
             alertas.append(f"preço acima do normal conferido ({_brl(ref)}, {fonte})")
         alertas.append(f"histórico próprio ainda curto ({dias_hist} dias): usando o preço normal conferido")
+    elif radar:
+        # dica de outro canal de promoção: alguém já escolheu a oferta; vale mais se o preço foi conferido na loja
+        if radar.get("conferido"):
+            pts += regras.get("radar_pontos_conferido", 40)
+            motivos.append(f"apontada no Telegram por {radar.get('nome_canal') or radar.get('canal')}, preço conferido na loja")
+        else:
+            pts += regras.get("radar_pontos_sem_conferir", 20)
+            motivos.append(f"apontada no Telegram por {radar.get('nome_canal') or radar.get('canal')}")
+            alertas.append("preço anunciado pelo outro canal, NÃO conferido: abra a loja e confira antes de postar")
+        alertas.append(f"sem histórico nosso ainda ({dias_hist} dias): sem preço riscado")
     else:
         de = oferta["preco_de_loja"]
         if de and de > preco:
@@ -92,7 +106,6 @@ def avaliar(con, oferta, produto, regras: dict, cfg_loja: dict) -> dict:
     pts += categorias.demanda(produto["categoria"])
     if oferta["comissao_pct"]:
         pts += min(oferta["comissao_pct"], 10) / 2
-    extra = json.loads(oferta["extra"] or "{}")
     try:
         if int(str(extra.get("vendas") or 0).replace("+", "").replace("k", "000")) >= 1000:
             pts += 3

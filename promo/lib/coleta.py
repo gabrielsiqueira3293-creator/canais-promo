@@ -256,3 +256,97 @@ def varrer_listas(con) -> tuple[int, int, list[str]]:
                 erros.append(f"kabum {of['url'][-60:]}: {e}")
         con.commit()
     return lidos, abertas, erros
+
+
+def radar(con) -> dict:
+    """Canais públicos de promoção no Telegram como DICA (fontes.json → "radar"). De cada post só entram o link
+    e o preço anunciado; o produto é lido na loja (preço conferido quando a loja deixa) e vai para a curadoria
+    com o nosso link. Devolve a contagem: canais, dicas, ofertas abertas, conferidas, pulados e erros."""
+    import json as _json
+    from datetime import timezone
+
+    from fontes import radar as rd
+    c = config.ler_json("fontes.json", {}).get("radar", {})
+    res = {"canais": 0, "dicas": 0, "abertas": 0, "conferidas": 0, "pulados": {}, "erros": []}
+    if not c.get("ativo"):
+        return res
+    estado_arq = config.caminho("dados", "radar.json")
+    estado = _json.loads(estado_arq.read_text(encoding="utf-8")) if estado_arq.exists() else {}
+    aceitas = set(c.get("lojas") or ["kabum", "terabyte", "pichau", "mercadolivre", "amazon"])
+    pausa = float(config.env("PROMO_PAUSA") or 2.5)
+    agora = db.agora()
+    agora = agora.replace(tzinfo=timezone.utc) if agora.tzinfo is None else agora
+    vistos: set[str] = set()
+
+    def pular(motivo: str) -> None:
+        res["pulados"][motivo] = res["pulados"].get(motivo, 0) + 1
+
+    for canal in c.get("canais", []):
+        canal = canal.lstrip("@")
+        try:
+            nome, dicas, pulados = rd.dicas(canal, horas=float(c.get("horas", 6)), depois_de=int(estado.get(canal, 0)),
+                                            base=c.get("base", rd.BASE), agora=agora)
+        except Exception as e:  # noqa: BLE001 — um canal fora do ar não para os outros
+            res["erros"].append(f"radar {canal}: {e}")
+            continue
+        res["canais"] += 1
+        for k, v in pulados.items():
+            res["pulados"][k] = res["pulados"].get(k, 0) + v
+        for d in dicas:
+            estado[canal] = max(int(estado.get(canal, 0)), d["numero"])
+            loja_link = links.loja_de(d["link"])
+            if loja_link in links.LOJAS and loja_link not in aceitas:
+                pular(f"loja {links.nome_loja(loja_link)} desligada no radar")
+                continue
+            res["dicas"] += 1
+            if pausa > 0 and not d["link"].startswith(("http://127.0.0.1", "http://localhost")):
+                time.sleep(pausa)
+            try:
+                final, pagina = rd.resolver(d["link"])
+                loja = links.loja_de(final)
+                if loja in links.LOJAS and loja not in aceitas:
+                    pular(f"loja {links.nome_loja(loja)} desligada no radar")
+                    continue
+                of, conferido, obs = rd.produto(final, pagina, d["texto"])
+            except Exception as e:  # noqa: BLE001
+                res["erros"].append(f"radar {d['post']}: {e}")
+                continue
+            if not of or not of.get("titulo"):
+                res["erros"].append(f"radar {d['post']}: {obs or 'produto não encontrado'}")
+                continue
+            cat = categorias.classificar(of["titulo"], of.get("categoria_loja"))
+            if cat == "outros" and not c.get("aceitar_outros"):
+                pular("fora do nicho")
+                continue
+            chave = links.chave(of["url"])
+            if chave in vistos:
+                pular("repetida em outro canal")
+                continue
+            vistos.add(chave)
+            anunciado = d["preco_anunciado"]
+            preco = of.get("preco_pix") or of.get("preco")
+            if conferido and anunciado and preco and preco > anunciado * float(c.get("tolerancia", 1.05)) and not d["cupom"]:
+                pular("preço na loja já subiu")
+                registrar(con, dict(of, fonte=f"radar:{canal}"), categoria=cat, so_se_caiu=True)
+                continue
+            if not conferido and not c.get("aceitar_sem_conferir", True):
+                pular("preço sem conferir")
+                continue
+            if not preco and anunciado:
+                of["preco"] = anunciado
+            of["cupom"] = of.get("cupom") or d["cupom"]
+            of["fonte"] = f"radar:{canal}"
+            of["extra"] = dict(of.get("extra") or {}, radar={
+                "canal": canal, "nome_canal": nome, "post": d["post"], "preco_anunciado": anunciado,
+                "conferido": bool(conferido), "obs": obs})
+            try:
+                _, oid = registrar(con, of, categoria=cat)
+            except Exception as e:  # noqa: BLE001
+                res["erros"].append(f"radar {d['post']}: {e}")
+                continue
+            res["abertas"] += bool(oid)
+            res["conferidas"] += bool(oid and conferido)
+        con.commit()
+    estado_arq.parent.mkdir(parents=True, exist_ok=True)
+    estado_arq.write_text(_json.dumps(estado, indent=2) + "\n", encoding="utf-8")
+    return res

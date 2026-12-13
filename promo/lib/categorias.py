@@ -54,6 +54,8 @@ CATEGORIAS: dict[str, tuple[str, str, str, int]] = {
 
 # (categoria, padrão que precisa casar, padrão que impede) — em texto sem acento e minúsculo
 REGRAS: list[tuple[str, str, str | None]] = [
+    # fora do nicho, mas com palavras do nicho no nome ("Smart TV ... Processador AI")
+    ("outros", r"\bsmart ?tv\b|\btelevis(or|ao)\b|\btv (led|qled|oled|\d{2})\b|\bstarlink\b|\bgeladeira\b|\bair ?fryer\b|\bfritadeira\b|\bmicro-?ondas\b", r"\b(box|stick|suporte|controle remoto)\b"),
     # acessórios que citam o produto principal no nome
     ("acessorio", r"\b(capa|capinha|pelicula|case protetor|bolsa|mochila|skin|adesivo)\b.*\b(celular|iphone|galaxy|notebook|tablet|ipad|controle)\b|\b(capa|capinha|pelicula)\b", None),
     ("suporte", r"\bsuporte\b|\bbraco articulado\b|\borganizador de cabos?\b|\bstand\b|\bbase (para notebook|refrigerada|com cooler)\b", r"^(monitor|notebook|cadeira|mesa|smartphone|celular|headset|microfone|webcam)\b"),

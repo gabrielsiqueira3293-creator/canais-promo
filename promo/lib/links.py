@@ -25,7 +25,7 @@ import config
 # loja: (padrão do domínio, nome para mostrar)
 LOJAS = {
     "amazon": (r"(^|\.)amazon\.com\.br$|(^|\.)amzn\.to$|(^|\.)a\.co$", "Amazon"),
-    "mercadolivre": (r"(^|\.)mercadolivre\.com(\.br)?$|(^|\.)mercadolibre\.com$", "Mercado Livre"),
+    "mercadolivre": (r"(^|\.)mercadolivre\.com(\.br)?$|(^|\.)mercadolibre\.com$|^meli\.la$", "Mercado Livre"),
     "shopee": (r"(^|\.)shopee\.com\.br$|(^|\.)shp\.ee$|(^|\.)s\.shopee\.com\.br$", "Shopee"),
     "aliexpress": (r"(^|\.)aliexpress\.(com|us)$|(^|\.)s\.click\.aliexpress\.com$|(^|\.)a\.aliexpress\.com$", "AliExpress"),
     "kabum": (r"(^|\.)kabum\.com\.br$", "KaBuM!"),
@@ -41,7 +41,7 @@ LOJAS = {
 }
 
 ENCURTADOS = ("amzn.to", "a.co", "shp.ee", "s.shopee.com.br", "s.click.aliexpress.com", "a.aliexpress.com",
-              "mercadolivre.com/sec", "mercadolivre.com.br/social")
+              "mercadolivre.com/sec", "mercadolivre.com.br/social", "meli.la")
 
 # parâmetros de rastreio que nunca entram no link limpo
 LIXO = re.compile(r"^(utm_|gclid|fbclid|ref|ref_|tag|psc|th|smid|spm|scm|sp_atk|xptdk|algo|aff|afsrc|dib|"

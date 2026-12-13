@@ -149,5 +149,28 @@
         "categoria": "iluminacao"
       }
     ]
+  },
+  "radar": {
+    "_comentario": "Canais PÚBLICOS de promoção no Telegram lidos como dica (t.me/s/<canal>). Só o link e o preço anunciado são aproveitados: o produto é lido na loja e o post sai com o nosso texto e o nosso link. 'horas': idade máxima do post. 'lojas': lojas aceitas (ponha 'shopee' quando a API da Shopee estiver liberada). 'aceitar_sem_conferir': aceita Amazon/Shopee com o preço anunciado, marcado para conferir no celular. 'tolerancia': com o preço da loja mais de 5% acima do anunciado (e sem cupom) a dica é descartada.",
+    "ativo": true,
+    "horas": 12,
+    "canais": [
+      "peperaiohardware",
+      "pcdofafapromo",
+      "mmpromo",
+      "gpcrpromo",
+      "promobit",
+      "nerdofertas"
+    ],
+    "lojas": [
+      "kabum",
+      "terabyte",
+      "pichau",
+      "mercadolivre",
+      "amazon"
+    ],
+    "aceitar_sem_conferir": true,
+    "aceitar_outros": false,
+    "tolerancia": 1.05
   }
 }

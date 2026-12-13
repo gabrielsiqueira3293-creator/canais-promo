@@ -27,6 +27,7 @@ Toda a conta está no topo de `promo/lib/curadoria.py`. Em resumo:
 | +20 / +10 | menor preço da janela longa (90 dias) / menor dos últimos 30 dias |
 | −15 | preço acima do normal (a "promoção" é mentira) |
 | até 40 | sem histórico, mas com **preço normal conferido** com fonte (conta como a mediana, sem bônus de menor preço) |
+| 40 / 20 | sem histórico, mas apontada pelo **radar do Telegram**: 40 com o preço conferido na loja, 20 sem conferir (Amazon/Shopee: sai com o alerta "NÃO conferido", abrir a loja antes de postar) |
 | até 25 | sem histórico nem preço conferido: desconto anunciado pela loja, com peso menor |
 | +25 | bateu o preço-alvo de um vigiado |
 | +5, +3 | cupom; frete grátis |
