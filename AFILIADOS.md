@@ -8,7 +8,9 @@ Cadastre de preferência com os canais já criados e com alguns posts: os progra
 **Site para pôr nos cadastros:** https://linktr.ee/bugdeprecotech (Linktree com os 3 canais). A Awin recusou o link do canal do
 WhatsApp ("a URL deve ser acessível publicamente"), mas aceitou o Linktree. Use o mesmo endereço nas outras lojas.
 
-Andamento: KaBuM!/Awin cadastro enviado em 13/12, esperando aprovação.
+Andamento:
+- Mercado Livre: **aprovado** em 13/12. Link manual: Ferramentas → Gerador de links.
+- KaBuM!/Awin: cadastro enviado em 13/12, esperando aprovação.
 
 | ordem | loja | onde se cadastrar | o que me mandar depois / onde pôr |
 |---|---|---|---|

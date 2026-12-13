@@ -33,7 +33,7 @@
       "confianca": 9
     },
     "mercadolivre": {
-      "ativo": false,
+      "ativo": true,
       "programa": "Mercado Livre Afiliados e Criadores (Ferramentas → Gerador de link). Sem API oficial de link: use o link gerado no painel (modo manual)",
       "modo": "manual",
       "confianca": 7
@@ -66,5 +66,5 @@
       "confianca": 8
     }
   },
-  "_situacao": "Nenhuma conta de afiliado aprovada ainda: todas as lojas estão desligadas. A coleta e o histórico de preço já funcionam; o post só sai quando a loja tiver conta. Ordem sugerida de cadastro: mercadolivre, shopee, amazon, kabum (Awin), terabyte. Ao ser aprovado: troque os SEU_... e ponha \"ativo\": true."
+  "_situacao": "Aprovado: Mercado Livre (13/12, link manual pelo Gerador de links). Esperando: KaBuM! (Awin, cadastro enviado em 13/12). Próximos: shopee, amazon, terabyte. Ao ser aprovado: troque os SEU_... e ponha \"ativo\": true."
 }
