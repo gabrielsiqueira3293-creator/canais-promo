@@ -2,18 +2,19 @@
   "_comentario": "Uma conta de afiliado por loja. Troque todo SEU_... pelo valor do painel de vocês. modo: tag (parâmetros no link), modelo (link montado a partir de um modelo), api (Shopee/AliExpress geram o link pela API) ou manual (vocês colam o link gerado no painel da loja). 'subids' = código de cada canal NESTA loja (Amazon: um ID de rastreamento por canal; AliExpress: um tracking_id por canal). Canal fora da lista usa o 'subid' de canais.json. 'confianca' (0 a 10) entra na nota da curadoria. Detalhes de cada programa: skill promo-setup → references/lojas.md.",
   "lojas": {
     "amazon": {
-      "ativo": false,
+      "ativo": true,
       "programa": "Amazon Associados (associados.amazon.com.br)",
       "modo": "tag",
       "parametros": {
         "tag": "{subid}"
       },
       "subids": {
-        "bug-de-preco": "SEU_ID_BUGDEPRECO-20",
-        "hardware": "SEU_ID_HARDWARE-20",
-        "setup": "SEU_ID_SETUP-20"
+        "bug-de-preco": "bugdepreco04-20",
+        "hardware": "bugdepreco04-20",
+        "setup": "bugdepreco04-20"
       },
-      "confianca": 9
+      "confianca": 9,
+      "_ids": "ID principal: bugdepreco04-20 (13/12). Por enquanto os 3 canais usam ele; troque pelos IDs de rastreamento de cada canal quando forem criados."
     },
     "kabum": {
       "ativo": false,
@@ -72,5 +73,5 @@
       "confianca": 8
     }
   },
-  "_situacao": "Aprovado: Mercado Livre (13/12, link manual pelo Gerador de links). Esperando: KaBuM! (Awin, cadastro enviado em 13/12), Shopee (inscrição enviada em 13/12, até 3 dias úteis), Pichau (Creator Network, solicitação enviada em 13/12, 3 a 5 dias úteis). Próximos: amazon, terabyte. Ao ser aprovado: troque os SEU_... e ponha \"ativo\": true."
+  "_situacao": "Ligados: Mercado Livre (13/12, link manual pelo Gerador de links), Amazon (13/12, conta provisória: precisa de um pedido em até 180 dias, até 11/06/2027). Esperando: KaBuM! (Awin, cadastro enviado em 13/12), Shopee (inscrição enviada em 13/12, até 3 dias úteis), Pichau (Creator Network, solicitação enviada em 13/12, 3 a 5 dias úteis). Próximo: terabyte. Ao ser aprovado: troque os SEU_... e ponha \"ativo\": true."
 }

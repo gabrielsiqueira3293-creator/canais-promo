@@ -11,6 +11,8 @@ WhatsApp ("a URL deve ser acessível publicamente"), mas aceitou o Linktree. Use
 Andamento:
 - Mercado Livre: **aprovado** em 13/12. Link manual: Ferramentas → Gerador de links. Etiquetas: `bugtech` (Tech),
   `bughard` (Hardware), `bugsetup` (Setup). Marque a etiqueta do canal como "em uso" antes de gerar o link.
+- Amazon: **inscrito** em 13/12, ID `bugdepreco04-20`. Conta provisória: um link precisa levar a um pedido em até
+  180 dias (até 11/06/2027), senão o cadastro é revogado. Falta criar os IDs de rastreamento por canal.
 - KaBuM!/Awin: cadastro enviado em 13/12, esperando aprovação.
 - Shopee: inscrição enviada em 13/12, resposta em até 3 dias úteis. Depois: Sub IDs `bugtech`, `bughard`, `bugsetup` e pedir a Open API.
 - Pichau (Creator Network): solicitação enviada em 13/12, resposta em 3 a 5 dias úteis (olhar também o spam).
