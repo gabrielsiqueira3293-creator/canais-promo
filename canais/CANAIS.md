@@ -31,6 +31,7 @@ Aqui só entra oferta de tecnologia com preço abaixo do normal, conferido no no
 🔔 Ative as notificações (sininho) para não perder as relâmpago.
 🎮 Peças de PC: https://whatsapp.com/channel/0029Vb9BKhbLikgDjtrF1G1b
 ⌨️ Periféricos e mesa: https://whatsapp.com/channel/0029Vb9jO4V89infHRsNXg1n
+🔗 Todos os canais: https://linktr.ee/bugdeprecotech
 _Links de afiliado: você paga o mesmo e ajuda o canal._
 ```
 
@@ -55,6 +56,7 @@ Placa de vídeo, processador, placa-mãe, memória, SSD, fonte e gabinete, só c
 🔔 Ative o sininho: preço de placa de vídeo bom dura pouco.
 📲 Mande para quem está montando PC: https://whatsapp.com/channel/0029Vb9BKhbLikgDjtrF1G1b
 🚨 As melhores do dia: https://whatsapp.com/channel/0029VbAAxF0HwXb7vWbWuc22
+🔗 Todos os canais: https://linktr.ee/bugdeprecotech
 _Links de afiliado: você paga o mesmo e ajuda o canal._
 ```
 
@@ -79,6 +81,7 @@ Monitor, teclado, mouse, headset, cadeira e mesa, só com preço abaixo do norma
 🔔 Ative o sininho para não perder as relâmpago.
 📲 Mande para quem está montando o setup: https://whatsapp.com/channel/0029Vb9jO4V89infHRsNXg1n
 🚨 As melhores do dia: https://whatsapp.com/channel/0029VbAAxF0HwXb7vWbWuc22
+🔗 Todos os canais: https://linktr.ee/bugdeprecotech
 _Links de afiliado: você paga o mesmo e ajuda o canal._
 ```
 
