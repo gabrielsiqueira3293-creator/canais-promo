@@ -12,6 +12,7 @@ Andamento:
 - Mercado Livre: **aprovado** em 13/12. Link manual: Ferramentas → Gerador de links. Etiquetas: `bugtech` (Tech),
   `bughard` (Hardware), `bugsetup` (Setup). Marque a etiqueta do canal como "em uso" antes de gerar o link.
 - KaBuM!/Awin: cadastro enviado em 13/12, esperando aprovação.
+- Shopee: inscrição enviada em 13/12, resposta em até 3 dias úteis. Depois: Sub IDs `bugtech`, `bughard`, `bugsetup` e pedir a Open API.
 
 | ordem | loja | onde se cadastrar | o que me mandar depois / onde pôr |
 |---|---|---|---|
