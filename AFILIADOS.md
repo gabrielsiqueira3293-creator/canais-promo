@@ -9,7 +9,8 @@ Cadastre de preferência com os canais já criados e com alguns posts: os progra
 WhatsApp ("a URL deve ser acessível publicamente"), mas aceitou o Linktree. Use o mesmo endereço nas outras lojas.
 
 Andamento:
-- Mercado Livre: **aprovado** em 13/12. Link manual: Ferramentas → Gerador de links.
+- Mercado Livre: **aprovado** em 13/12. Link manual: Ferramentas → Gerador de links. Etiquetas: `bugtech` (Tech),
+  `bughard` (Hardware), `bugsetup` (Setup). Marque a etiqueta do canal como "em uso" antes de gerar o link.
 - KaBuM!/Awin: cadastro enviado em 13/12, esperando aprovação.
 
 | ordem | loja | onde se cadastrar | o que me mandar depois / onde pôr |

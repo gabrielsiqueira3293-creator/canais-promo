@@ -36,7 +36,13 @@
       "ativo": true,
       "programa": "Mercado Livre Afiliados e Criadores (Ferramentas → Gerador de link). Sem API oficial de link: use o link gerado no painel (modo manual)",
       "modo": "manual",
-      "confianca": 7
+      "confianca": 7,
+      "subids": {
+        "bug-de-preco": "bugtech",
+        "hardware": "bughard",
+        "setup": "bugsetup"
+      },
+      "_etiquetas": "Etiquetas criadas no painel (Administrar etiquetas). O Gerador usa a 'etiqueta em uso': marque a do canal antes de gerar o link."
     },
     "shopee": {
       "ativo": false,
