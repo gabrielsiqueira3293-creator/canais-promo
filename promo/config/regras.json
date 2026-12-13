@@ -10,5 +10,6 @@
   "desconfiar_preco_de_acima": 1.3,
   "validade_oferta_horas": 12,
   "encurtador": "isgd",
-  "link_faltando": "espaco"
+  "link_faltando": "loja",
+  "_link_faltando": "'loja': enquanto a loja não tem conta de afiliado (KaBuM! esperando a Awin), o post sai com o link normal da loja, sem comissão, para o canal crescer. Quando a loja é ligada em lojas.json, o link de afiliado entra sozinho. Use 'espaco' para [link] ou 'pular' para não montar."
 }

@@ -159,11 +159,13 @@ def upsert_produto(con: sqlite3.Connection, p: dict) -> int:
 
 
 def registrar_preco(con, produto_id: int, preco: float, preco_de: float | None = None, fonte: str = "",
-                    disponivel: bool = True) -> None:
-    """Grava o preço visto. Não repete o mesmo preço do mesmo produto dentro de 1 hora."""
+                    disponivel: bool = True, janela_horas: float = 1) -> None:
+    """Grava o preço visto. Não repete o mesmo preço do mesmo produto dentro da janela (1 hora; nas varreduras de
+    categoria, 20 horas: um registro por dia enquanto o preço não muda, para o banco não inchar)."""
     ult = con.execute("SELECT preco, data FROM precos WHERE produto_id = ? ORDER BY data DESC LIMIT 1",
                       (produto_id,)).fetchone()
-    if ult and abs(ult["preco"] - preco) < 0.005 and datetime.fromisoformat(ult["data"]) > agora() - timedelta(hours=1):
+    if ult and abs(ult["preco"] - preco) < 0.005 and \
+            datetime.fromisoformat(ult["data"]) > agora() - timedelta(hours=janela_horas):
         return
     con.execute("INSERT INTO precos (produto_id, preco, preco_de, disponivel, fonte, data) VALUES (?,?,?,?,?,?)",
                 (produto_id, round(preco, 2), preco_de, int(disponivel), fonte, iso()))

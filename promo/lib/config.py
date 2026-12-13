@@ -69,7 +69,9 @@ REGRAS_PADRAO = {
     "validade_oferta_horas": 12,
     "encurtador": "isgd",
     "preco_minimo_por_canal": {},
-    "link_faltando": "pular",  # sem link de afiliado: "pular" o post ou deixar o "espaco" para colar o link à mão
+    # sem link de afiliado: "pular" o post, deixar o "espaco" para colar o link à mão, ou usar o link normal da
+    # "loja" (sem comissão: serve para o canal crescer enquanto a conta de afiliado não sai)
+    "link_faltando": "pular",
 }
 
 

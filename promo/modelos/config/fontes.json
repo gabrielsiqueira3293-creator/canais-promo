@@ -1,5 +1,79 @@
 {
-  "_comentario": "Buscas automáticas nas APIs (ligue com ativo: true depois de pôr as chaves em promo/.env). Cada busca pode fixar a categoria. Lojas sem API (KaBuM!, Terabyte, Pichau, Amazon...) entram pela lista de vigiados (promo.py vigiar <url>) ou por link avulso (promo.py add).",
+  "_comentario": "Buscas automáticas nas APIs (ligue com ativo: true depois de pôr as chaves em promo/.env). Cada busca pode fixar a categoria. A KaBuM! entra pela varredura das páginas de categoria e de promoção (\"kabum\" abaixo: 100 produtos por leitura, todo preço vai para o histórico e só vira oferta o que caiu). Lojas que bloqueiam leitura (Terabyte, Pichau, Amazon, Mercado Livre) entram pela lista de vigiados (promo.py vigiar <url>) ou por link avulso (promo.py add).",
+  "kabum": {
+    "ativo": true,
+    "_como": "Caminho da página como no site (kabum.com.br/<caminho>). 'categoria' é só uma dica: o título decide. paginas × por_pagina = produtos por lista. Marketplace (vendedor parceiro) fica fora por padrão: comissão menor e entrega de terceiros.",
+    "paginas": 1,
+    "por_pagina": 100,
+    "ordem": "most_searched",
+    "preco_minimo": 30,
+    "incluir_marketplace": false,
+    "repetir_preco_horas": 20,
+    "listas": [
+      {
+        "caminho": "/promocao/HARDWAREKABUM"
+      },
+      {
+        "caminho": "/promocao/perifericoskabum"
+      },
+      {
+        "caminho": "/hardware/placa-de-video-vga",
+        "categoria": "placa-de-video"
+      },
+      {
+        "caminho": "/hardware/processadores",
+        "categoria": "processador"
+      },
+      {
+        "caminho": "/hardware/placas-mae",
+        "categoria": "placa-mae"
+      },
+      {
+        "caminho": "/hardware/memoria-ram",
+        "categoria": "memoria-ram"
+      },
+      {
+        "caminho": "/hardware/ssd-2-5",
+        "categoria": "ssd"
+      },
+      {
+        "caminho": "/hardware/fontes",
+        "categoria": "fonte"
+      },
+      {
+        "caminho": "/hardware/coolers",
+        "categoria": "cooler"
+      },
+      {
+        "caminho": "/computadores/monitores",
+        "categoria": "monitor"
+      },
+      {
+        "caminho": "/computadores/notebooks",
+        "categoria": "notebook"
+      },
+      {
+        "caminho": "/perifericos/teclado-gamer",
+        "categoria": "teclado"
+      },
+      {
+        "caminho": "/perifericos/-mouse-gamer",
+        "categoria": "mouse"
+      },
+      {
+        "caminho": "/perifericos/headset-gamer",
+        "categoria": "headset"
+      },
+      {
+        "caminho": "/espaco-gamer/cadeiras-gamer",
+        "categoria": "cadeira"
+      },
+      {
+        "caminho": "/perifericos/webcam",
+        "categoria": "webcam"
+      }
+    ]
+  },
   "shopee": {
     "ativo": false,
     "ordem": "vendas",
@@ -7,16 +81,46 @@
     "preco_minimo": 30,
     "comissao_minima": 3,
     "buscas": [
-      {"palavra": "mouse gamer", "categoria": "mouse"},
-      {"palavra": "teclado mecanico", "categoria": "teclado"},
-      {"palavra": "headset gamer", "categoria": "headset"},
-      {"palavra": "mousepad gamer grande", "categoria": "mousepad"},
-      {"palavra": "suporte monitor articulado", "categoria": "suporte"},
-      {"palavra": "fita led rgb", "categoria": "iluminacao"},
-      {"palavra": "hub usb c", "categoria": "carregador"},
-      {"palavra": "ssd nvme 1tb", "categoria": "ssd"},
-      {"palavra": "fone bluetooth", "categoria": "fone"},
-      {"palavra": "microfone usb", "categoria": "microfone"}
+      {
+        "palavra": "mouse gamer",
+        "categoria": "mouse"
+      },
+      {
+        "palavra": "teclado mecanico",
+        "categoria": "teclado"
+      },
+      {
+        "palavra": "headset gamer",
+        "categoria": "headset"
+      },
+      {
+        "palavra": "mousepad gamer grande",
+        "categoria": "mousepad"
+      },
+      {
+        "palavra": "suporte monitor articulado",
+        "categoria": "suporte"
+      },
+      {
+        "palavra": "fita led rgb",
+        "categoria": "iluminacao"
+      },
+      {
+        "palavra": "hub usb c",
+        "categoria": "carregador"
+      },
+      {
+        "palavra": "ssd nvme 1tb",
+        "categoria": "ssd"
+      },
+      {
+        "palavra": "fone bluetooth",
+        "categoria": "fone"
+      },
+      {
+        "palavra": "microfone usb",
+        "categoria": "microfone"
+      }
     ]
   },
   "aliexpress": {
@@ -24,11 +128,26 @@
     "limite": 20,
     "preco_minimo": 15,
     "buscas": [
-      {"palavra": "mechanical keyboard", "categoria": "teclado"},
-      {"palavra": "gaming mouse", "categoria": "mouse"},
-      {"palavra": "usb c hub", "categoria": "carregador"},
-      {"palavra": "desk mat", "categoria": "mousepad"},
-      {"palavra": "monitor light bar", "categoria": "iluminacao"}
+      {
+        "palavra": "mechanical keyboard",
+        "categoria": "teclado"
+      },
+      {
+        "palavra": "gaming mouse",
+        "categoria": "mouse"
+      },
+      {
+        "palavra": "usb c hub",
+        "categoria": "carregador"
+      },
+      {
+        "palavra": "desk mat",
+        "categoria": "mousepad"
+      },
+      {
+        "palavra": "monitor light bar",
+        "categoria": "iluminacao"
+      }
     ]
   }
 }

@@ -22,8 +22,12 @@ from fontes import numero, oferta_vazia
 
 
 def registrar(con, of: dict, vigiar: bool = False, preco_alvo: float | None = None,
-              categoria: str | None = None) -> tuple[int, int | None]:
-    """Grava produto, preço e oferta. Devolve (produto_id, oferta_id). Sem preço ou indisponível: só o produto."""
+              categoria: str | None = None, so_se_caiu: bool = False,
+              janela_horas: float = 1) -> tuple[int, int | None]:
+    """Grava produto, preço e oferta. Devolve (produto_id, oferta_id). Sem preço ou indisponível: só o produto.
+
+    so_se_caiu (varredura de categoria): o preço sempre vai para o histórico, mas a oferta só é aberta quando o
+    preço caiu pelo menos 1% desde a leitura anterior. Centenas de produtos com preço parado não viram oferta."""
     if not of.get("url") or not of.get("titulo"):
         raise ValueError("oferta sem url ou título")
     url = links.limpar(of["url"])
@@ -37,7 +41,10 @@ def registrar(con, of: dict, vigiar: bool = False, preco_alvo: float | None = No
     preco = of.get("preco_pix") or of.get("preco")
     if not preco:
         return pid, None
-    db.registrar_preco(con, pid, preco, of.get("preco_de"), of.get("fonte") or "", of.get("disponivel", True))
+    anterior = con.execute("SELECT preco FROM precos WHERE produto_id = ? AND disponivel = 1 ORDER BY data DESC LIMIT 1",
+                           (pid,)).fetchone()
+    db.registrar_preco(con, pid, preco, of.get("preco_de"), of.get("fonte") or "", of.get("disponivel", True),
+                       janela_horas=janela_horas)
     if not of.get("disponivel", True):
         return pid, None
     validade = config.regras()["validade_oferta_horas"]
@@ -49,6 +56,8 @@ def registrar(con, of: dict, vigiar: bool = False, preco_alvo: float | None = No
                     (db.iso(db.agora() + timedelta(hours=validade)), of.get("cupom"), of.get("preco_normal"),
                      of.get("preco_normal_fonte"), aberta["id"]))
         return pid, aberta["id"]
+    if so_se_caiu and not (anterior and preco < anterior["preco"] * 0.99):
+        return pid, None
     # preço novo derruba as ofertas abertas antigas do mesmo produto
     con.execute("UPDATE ofertas SET status = 'substituida' WHERE produto_id = ? AND status IN ('nova','aprovada')", (pid,))
     cur = con.execute(
@@ -153,24 +162,28 @@ def completar_pela_pagina(of: dict) -> dict:
 
 # ---------------------------------------------------------------- vigiados e APIs
 
-def reler_vigiados(con, limite: int = 200) -> list[str]:
-    """Relê a página de cada produto vigiado (lojas sem API). Devolve os erros, um por produto."""
+def reler_vigiados(con, limite: int = 200, idade_min_horas: float = 0) -> tuple[int, list[str]]:
+    """Relê a página de cada produto vigiado (lojas sem API). Devolve (quantos foram relidos, erros).
+    idade_min_horas: pula o que já foi lido há pouco (por exemplo, pela varredura de categoria da mesma rodada)."""
     from fontes import pagina
     erros = []
     # pausa entre leituras (segundos): ler dezenas de páginas em sequência rápida é o que faz a loja bloquear
     pausa = float(config.env("PROMO_PAUSA") or 2.5)
-    for i, p in enumerate(con.execute("SELECT * FROM produtos WHERE vigiar = 1 ORDER BY atualizado LIMIT ?",
-                                      (limite,)).fetchall()):
+    corte = db.iso(db.agora() - timedelta(hours=idade_min_horas))
+    lidos = 0
+    for i, p in enumerate(con.execute("SELECT * FROM produtos WHERE vigiar = 1 AND atualizado <= ? ORDER BY atualizado"
+                                      " LIMIT ?", (corte, limite)).fetchall()):
         if i and pausa > 0 and p["loja"] not in ("127.0.0.1", "localhost"):
             time.sleep(pausa)
         try:
             of = pagina.ler(p["url"])
             of["url_afiliado"] = p["url_afiliado"]
             registrar(con, of, vigiar=True, categoria=p["categoria"])
+            lidos += 1
         except Exception as e:  # noqa: BLE001 — uma loja fora do ar não para as outras
             erros.append(f"{p['loja']} #{p['id']} {p['titulo'][:40]}: {e}")
         con.commit()
-    return erros
+    return lidos, erros
 
 
 def coletar_apis(con) -> tuple[int, list[str]]:
@@ -200,3 +213,46 @@ def coletar_apis(con) -> tuple[int, list[str]]:
                 erros.append(f"{loja} '{palavra}': {e}")
             con.commit()
     return total, erros
+
+
+def varrer_listas(con) -> tuple[int, int, list[str]]:
+    """Varredura das páginas de categoria e de promoção da KaBuM! (fontes.json → "kabum" → "listas").
+    Cada leitura traz até 100 produtos com preço no PIX, no cartão, parcelas e foto. Todo preço entra no
+    histórico; só vira oferta o que caiu desde a leitura anterior. Devolve (produtos lidos, ofertas abertas, erros)."""
+    from fontes import kabum
+    c = config.ler_json("fontes.json", {}).get("kabum", {})
+    if not c.get("ativo"):
+        return 0, 0, []
+    pausa = float(config.env("PROMO_PAUSA") or 2.5)
+    lidos = abertas = 0
+    erros: list[str] = []
+    vistos: set[str] = set()
+    for i, lista in enumerate(c.get("listas", [])):
+        caminho = lista if isinstance(lista, str) else lista["caminho"]
+        dica = None if isinstance(lista, str) else lista.get("categoria")
+        if i and pausa > 0:
+            time.sleep(pausa)
+        try:
+            ofertas = kabum.listar(caminho, paginas=int(c.get("paginas", 1)), por_pagina=int(c.get("por_pagina", 100)),
+                                   ordem=c.get("ordem", "most_searched"), base=c.get("base", kabum.BASE), pausa=pausa)
+        except Exception as e:  # noqa: BLE001 — uma categoria fora do ar não para as outras
+            erros.append(f"kabum {caminho}: {e}")
+            continue
+        for of in ofertas:
+            if of["url"] in vistos:
+                continue
+            vistos.add(of["url"])
+            if of["extra"].get("marketplace") and not c.get("incluir_marketplace", False):
+                continue
+            if c.get("preco_minimo") and (of.get("preco_pix") or of["preco"] or 0) < c["preco_minimo"]:
+                continue
+            if dica and not of.get("categoria_loja"):
+                of["categoria_loja"] = dica
+            try:
+                _, oid = registrar(con, of, so_se_caiu=True, janela_horas=float(c.get("repetir_preco_horas", 20)))
+                lidos += 1
+                abertas += bool(oid)
+            except Exception as e:  # noqa: BLE001
+                erros.append(f"kabum {of['url'][-60:]}: {e}")
+        con.commit()
+    return lidos, abertas, erros

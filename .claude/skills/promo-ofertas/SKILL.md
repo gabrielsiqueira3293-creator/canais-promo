@@ -16,17 +16,20 @@ Uma oferta só é boa comparada com o preço normal. Este passo junta as duas co
 **histórico de preço**. Toda entrada passa por `coleta.registrar()`, que classifica a categoria, grava o preço e
 abre uma oferta "nova" para a curadoria.
 
-## 1. As 5 portas de entrada
+## 1. As 6 portas de entrada
 
 | porta | quando usar | comando |
 |---|---|---|
+| **Varredura KaBuM!** | categorias inteiras e as páginas de promoção da KaBuM! (100 produtos por leitura, preço no PIX e no cartão, parcelas, foto, oferta relâmpago). Todo preço vai para o histórico; só vira oferta o que caiu desde a leitura anterior. Listas em `fontes.json → "kabum"`; parceiros do marketplace ficam fora por padrão | `promo.py coletar --so listas` |
 | **Vigiados** | produtos-chave do nicho em lojas sem API (KaBuM!, Terabyte, Pichau, Amazon). Relidos todo dia: viram histórico e disparam oferta quando caem | `promo.py vigiar <url> [--alvo 1500]` e `promo.py coletar --so vigiados` |
 | **APIs** | Shopee e AliExpress: buscas por palavra-chave em `promo/config/fontes.json` | `promo.py coletar --so apis` |
 | **Link avulso** | a pessoa (ou o Claude, pesquisando) achou uma oferta | `promo.py add <url> [--preco --cupom --link --frete --parcelas]` |
 | **Planilha** | lista grande de uma vez (exportada de painel de afiliado, ou montada à mão) | `promo.py importar ofertas.csv` |
 | **Pesquisa do Claude** | faltou oferta para algum canal | pesquise (abaixo) e entre por `add` |
 
-`promo.py dia` já roda vigiados + APIs.
+`promo.py dia` já roda APIs + varredura + vigiados (o que a varredura acabou de ler não é relido de novo).
+Para achar o caminho de uma categoria nova da KaBuM!: abra a categoria no site e copie o caminho do endereço
+(ex.: `/perifericos/headset-gamer`); teste com `python3 promo/lib/fontes/kabum.py <caminho>`.
 
 ### Planilha
 Colunas reconhecidas (nomes em português ou inglês; separador `,` ou `;`; vírgula decimal aceita): `url`

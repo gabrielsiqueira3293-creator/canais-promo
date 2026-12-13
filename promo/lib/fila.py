@@ -92,11 +92,18 @@ def montar(con, dia: str | None = None, refazer: bool = False) -> dict:
             produto = con.execute("SELECT * FROM produtos WHERE id = ?", (o["produto_id"],)).fetchone()
             link, como = link_do_canal(con, produto, canal["id"])
             if not link:
-                if config.regras().get("link_faltando") != "espaco":
+                modo_falta = config.regras().get("link_faltando")
+                if modo_falta == "loja":
+                    # link normal da loja, sem comissão: para o canal ter conteúdo e crescer enquanto a conta de
+                    # afiliado da loja não sai. Some sozinho quando a loja é ligada em lojas.json.
+                    avisos.append(f"{canal['id']}: '{produto['titulo'][:50]}' sai com o link normal da loja (sem comissão)")
+                    link = produto["url"]
+                elif modo_falta == "espaco":
+                    avisos.append(f"{canal['id']}: '{produto['titulo'][:50]}' sai com o espaço do link: cole o link na hora")
+                    link = ""
+                else:
                     avisos.append(f"{canal['id']}: sem link de afiliado para '{produto['titulo'][:50]}' ({como})")
                     continue
-                avisos.append(f"{canal['id']}: '{produto['titulo'][:50]}' sai com o espaço do link: cole o link na hora")
-                link = ""
             dados = posts.dados_do_post(produto, o, canal["id"], link)
             texto = posts.montar(dados, canal)
             con.execute("INSERT INTO posts (oferta_id, produto_id, canal, rodada, texto, status) VALUES (?,?,?,?,?, 'fila')",

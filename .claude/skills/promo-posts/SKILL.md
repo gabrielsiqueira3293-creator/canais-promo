@@ -91,7 +91,9 @@ atualizada pelo `conferir`; só desligue (`"mostrar_hora_preco": false`) em cana
 **Aviso e link.** `"aviso_no_post": false` tira a linha "Link de afiliado" do post; nesse caso a descrição do canal
 tem de dizer que os links são de afiliado (o modelo da descrição já diz) e, para links da Amazon, confira se o
 programa exige o aviso em cada post. Sem link de afiliado ainda, `regras.json → "link_faltando": "espaco"` monta o
-post assim mesmo, terminando em `🛒 KaBuM!: [link]` para colar o link na hora (o padrão, `"pular"`, não monta).
+post assim mesmo, terminando em `🛒 KaBuM!: [link]` para colar o link na hora; `"loja"` usa o link normal da loja,
+sem comissão, para o canal ter conteúdo e crescer enquanto a conta não sai (some sozinho quando a loja é ligada).
+O padrão, `"pular"`, não monta.
 
 ## 5. Posts especiais (fora da fila automática)
 

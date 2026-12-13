@@ -14,7 +14,7 @@ Comandos
   importar <arquivo.csv>           ofertas de uma planilha (colunas: url, titulo, preco, preco_de, cupom, link_afiliado...)
   vigiar <url> [--alvo 1500]       acompanha o preço do produto todo dia (lojas sem API: KaBuM!, Terabyte, Pichau...)
   vigiados                         lista os produtos vigiados com o menor preço visto
-  coletar [--so apis|vigiados]     roda as fontes (APIs ligadas em fontes.json + relê os vigiados)
+  coletar [--so apis|listas|vigiados]   roda as fontes: APIs, varredura das categorias da KaBuM! e vigiados
   curar [--todas]                  dá nota às ofertas novas e escolhe os canais
   ofertas [--status aprovada]      lista as ofertas
   aprovar <id> [--canal X ...]     força uma oferta para um canal (curadoria manual)
@@ -200,10 +200,17 @@ def cmd_coletar(a) -> None:
         print(f"APIs: {n} ofertas lidas")
         for e in erros:
             print(f"  ! {e}")
+    if a.so in (None, "listas"):
+        n, abertas, erros = coleta.varrer_listas(con)
+        if n or erros:
+            print(f"Listas da KaBuM!: {n} produtos lidos, {abertas} com preço em queda viraram oferta")
+        for e in erros[:15]:
+            print(f"  ! {e}")
     if a.so in (None, "vigiados"):
-        erros = coleta.reler_vigiados(con)
+        # o que a varredura acabou de ler não precisa ser relido produto por produto
+        lidos, erros = coleta.reler_vigiados(con, idade_min_horas=0 if a.so == "vigiados" else 2)
         total = con.execute("SELECT count(*) FROM produtos WHERE vigiar = 1").fetchone()[0]
-        print(f"Vigiados: {total - len(erros)} de {total} relidos")
+        print(f"Vigiados: {lidos} de {total} relidos" + (" (os outros já vieram na varredura)" if lidos + len(erros) < total else ""))
         for e in erros:
             print(f"  ! {e}")
 
@@ -488,7 +495,7 @@ def main() -> None:
     s.add_argument("--titulo"); s.add_argument("--preco", type=numero)
     s.add_argument("--categoria", choices=list(categorias.CATEGORIAS))
     sub.add_parser("vigiados")
-    s = sub.add_parser("coletar"); s.add_argument("--so", choices=["apis", "vigiados"])
+    s = sub.add_parser("coletar"); s.add_argument("--so", choices=["apis", "listas", "vigiados"])
     s = sub.add_parser("curar"); s.add_argument("--todas", action="store_true")
     s = sub.add_parser("ofertas"); s.add_argument("--status"); s.add_argument("--limite", type=int, default=40)
     s = sub.add_parser("aprovar"); s.add_argument("id", type=int); s.add_argument("--canal", action="append")
