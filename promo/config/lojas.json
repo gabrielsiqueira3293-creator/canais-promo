@@ -9,12 +9,12 @@
         "tag": "{subid}"
       },
       "subids": {
-        "bug-de-preco": "bugdepreco04-20",
-        "hardware": "bugdepreco04-20",
-        "setup": "bugdepreco04-20"
+        "bug-de-preco": "bugdeprecotech-20",
+        "hardware": "bugdeprecohard-20",
+        "setup": "bugdeprecosetup-20"
       },
       "confianca": 9,
-      "_ids": "ID principal: bugdepreco04-20 (13/12). Por enquanto os 3 canais usam ele; troque pelos IDs de rastreamento de cada canal quando forem criados."
+      "_ids": "ID principal: bugdepreco04-20. Um ID de rastreamento por canal (criados em 13/12)."
     },
     "kabum": {
       "ativo": false,
