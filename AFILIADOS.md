@@ -13,6 +13,7 @@ Andamento:
   `bughard` (Hardware), `bugsetup` (Setup). Marque a etiqueta do canal como "em uso" antes de gerar o link.
 - KaBuM!/Awin: cadastro enviado em 13/12, esperando aprovação.
 - Shopee: inscrição enviada em 13/12, resposta em até 3 dias úteis. Depois: Sub IDs `bugtech`, `bughard`, `bugsetup` e pedir a Open API.
+- Pichau (Creator Network): solicitação enviada em 13/12, resposta em 3 a 5 dias úteis (olhar também o spam).
 
 | ordem | loja | onde se cadastrar | o que me mandar depois / onde pôr |
 |---|---|---|---|
