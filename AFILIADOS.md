@@ -5,7 +5,7 @@ preço já pode ser montado. O post só sai quando a loja tiver conta (**post se
 
 Cadastre de preferência com os canais já criados e com alguns posts: os programas pedem o link de onde você divulga.
 
-**Site para pôr nos cadastros:** o Linktree do Bug de Preço (com os 3 canais). A Awin recusou o link do canal do
+**Site para pôr nos cadastros:** https://linktr.ee/bugdeprecotech (Linktree com os 3 canais). A Awin recusou o link do canal do
 WhatsApp ("a URL deve ser acessível publicamente"), mas aceitou o Linktree. Use o mesmo endereço nas outras lojas.
 
 Andamento: KaBuM!/Awin cadastro enviado em 13/12, esperando aprovação.
