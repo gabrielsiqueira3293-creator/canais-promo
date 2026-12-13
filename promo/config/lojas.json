@@ -61,7 +61,7 @@
     },
     "pichau": {
       "ativo": false,
-      "programa": "Pichau — confirme se há programa de afiliados ativo e como o link é gerado; até lá, modo manual",
+      "programa": "Pichau Creator Network (afiliados.pichau.com.br). Link manual pelo painel de afiliado. O site da Pichau tem desafio do Cloudflare: a leitura automática de preço não funciona daqui, preço e foto vêm de quem manda a oferta.",
       "modo": "manual",
       "confianca": 8
     },
@@ -72,5 +72,5 @@
       "confianca": 8
     }
   },
-  "_situacao": "Aprovado: Mercado Livre (13/12, link manual pelo Gerador de links). Esperando: KaBuM! (Awin, cadastro enviado em 13/12), Shopee (inscrição enviada em 13/12, resposta em até 3 dias úteis). Próximos: amazon, terabyte. Ao ser aprovado: troque os SEU_... e ponha \"ativo\": true."
+  "_situacao": "Aprovado: Mercado Livre (13/12, link manual pelo Gerador de links). Esperando: KaBuM! (Awin, cadastro enviado em 13/12), Shopee (inscrição enviada em 13/12, resposta em até 3 dias úteis). Próximos: amazon, pichau (Creator Network), terabyte. Ao ser aprovado: troque os SEU_... e ponha \"ativo\": true."
 }

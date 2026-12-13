@@ -20,7 +20,8 @@ Andamento:
 | 2 | Shopee | affiliate.shopee.com.br (depois peça a **Open API** no painel) | `SHOPEE_APP_ID` e `SHOPEE_SECRET` em `promo/.env` |
 | 3 | Amazon | associados.amazon.com.br | crie **3 IDs de rastreamento** (um por canal, ex.: `bugtech-20`, `bughw-20`, `bugsetup-20`) e ponha em `lojas.json → amazon → subids`. A conta fica provisória até as primeiras vendas qualificadas no prazo do programa |
 | 4 | KaBuM! (Awin) | conta de publisher em awin.com, depois peça entrada no programa da KaBuM! | seu ID de publisher no lugar de `SEU_ID_AWIN`; confira o `awinmid` da KaBuM! no painel (o modelo usa 17729) |
-| 5 | Terabyte | cliente em terabyteshop.com.br + pedido no Programa de Parceiros | gere um link no painel e me mande: eu copio o nome e o valor do parâmetro de parceiro |
+| 5 | Pichau | afiliados.pichau.com.br (Pichau Creator Network). Nome, CPF e e-mail iguais aos da conta em pichau.com.br. Análise de 3 a 5 dias úteis | nada fixo: link do painel, como no Mercado Livre. O site bloqueia leitura automática (Cloudflare): mande link, link gerado e preço/print |
+| 6 | Terabyte | cliente em terabyteshop.com.br + pedido no Programa de Parceiros | gere um link no painel e me mande: eu copio o nome e o valor do parâmetro de parceiro |
 
 Ao ser aprovado numa loja: preencha o que a tabela diz, troque `"ativo": false` por `true` e rode
 `python3 promo/lib/promo.py verificar`. Ou só me diga "fui aprovado na Shopee" que eu faço.
