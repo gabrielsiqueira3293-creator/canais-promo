@@ -5,9 +5,6 @@ promo/fila/
 # Relatórios brutos baixados das lojas (os dados já entram no banco)
 promo/importar/
 __pycache__/
-# canal-promo: chaves, histórico de preços, filas e relatórios de venda (nunca no git)
-promo/.env
-promo/dados/
-promo/fila/
+# canal-promo: o histórico (promo/dados/promo.db) VAI para o git de propósito: a leitura agendada roda
+# numa sessão nova a cada vez e precisa dele. Não ponha promo/dados/ aqui.
 promo/relatorios/
-promo/importar/
