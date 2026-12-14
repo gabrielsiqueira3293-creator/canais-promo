@@ -3,9 +3,10 @@
 Operação dos canais de promoção (pacote canal-promo). Skills em `.claude/skills/promo*`; comece pela `promo`.
 
 - Canais ativos: bug-de-preco (vitrine), hardware, setup. Os outros 3 estão com `"ativo": false`.
-- Lojas ligadas: Amazon (ID por canal, link automático) e Mercado Livre (link manual do Gerador). Esperando: KaBuM!
-  (Awin), Shopee, Pichau (veja `AFILIADOS.md`). Ao saber de uma aprovação, preencha `lojas.json`, ligue a loja e rode
-  `promo.py verificar`. Enquanto a KaBuM! não tem conta, `regras.json → link_faltando: "loja"` põe o link normal.
+- Lojas ligadas: Amazon (ID por canal, link automático), KaBuM! (Awin, publisher 3186938, link automático) e Mercado
+  Livre (link manual do Gerador). Shopee aprovada: falta a Open API (SHOPEE_APP_ID e SHOPEE_SECRET como variáveis do
+  ambiente; aí ligue a loja e ponha "shopee" nas lojas do radar). Esperando: Pichau (veja `AFILIADOS.md`). Sem link de
+  afiliado (Mercado Livre manual), `regras.json → link_faltando: "loja"` põe o link normal.
 - Rotina automática (tarefas agendadas):
   - 8h13 e 17h13: sessão nova lê os preços (`coletar`: varredura das categorias da KaBuM! + radar do Telegram +
     vigiados), `curar`, commit de `promo/dados/`.

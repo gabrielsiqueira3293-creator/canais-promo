@@ -17,12 +17,13 @@
       "_ids": "ID principal: bugdepreco04-20. Um ID de rastreamento por canal (criados em 13/12)."
     },
     "kabum": {
-      "ativo": false,
+      "ativo": true,
       "programa": "KaBuM! Afiliados pela Awin (awin.com) — confira o awinmid no painel da Awin",
       "modo": "modelo",
-      "modelo": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=SEU_ID_AWIN&clickref={subid}&ued={url_codificada}",
+      "modelo": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3186938&clickref={subid}&ued={url_codificada}",
       "encurtar": false,
-      "confianca": 9
+      "confianca": 9,
+      "_awin": "Publisher ID 3186938 (conta Bug de Preço). awinmid 17729 = KaBuM BR: confirme na página do programa na Awin."
     },
     "terabyte": {
       "ativo": false,
@@ -73,5 +74,5 @@
       "confianca": 8
     }
   },
-  "_situacao": "Ligados: Mercado Livre (13/12, link manual pelo Gerador de links), Amazon (13/12, conta provisória: precisa de um pedido em até 180 dias, até 11/06/2027). Esperando: KaBuM! (Awin, cadastro enviado em 13/12), Shopee (inscrição enviada em 13/12, até 3 dias úteis), Pichau (Creator Network, solicitação enviada em 13/12, 3 a 5 dias úteis). Próximo: terabyte. Ao ser aprovado: troque os SEU_... e ponha \"ativo\": true."
+  "_situacao": "Ligados: Mercado Livre (13/12, link manual pelo Gerador de links), Amazon (13/12, conta provisória: precisa de um pedido em até 180 dias, até 11/06/2027), KaBuM! (14/12, Awin publisher 3186938, link automático; confirmar que o programa KaBuM BR está 'aprovado' na Awin). Shopee aprovada em 14/12: falta o acesso à Open API (SHOPEE_APP_ID e SHOPEE_SECRET como variáveis do ambiente). Esperando: Pichau (Creator Network). Próximo: terabyte."
 }

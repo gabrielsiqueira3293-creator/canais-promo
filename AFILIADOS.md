@@ -14,8 +14,8 @@ Andamento:
 - Amazon: **inscrito** em 13/12, ID `bugdepreco04-20`. Conta provisória: um link precisa levar a um pedido em até
   180 dias (até 11/06/2027), senão o cadastro é revogado. IDs por canal: `bugdeprecotech-20` (Tech),
   `bugdeprecohard-20` (Hardware), `bugdeprecosetup-20` (Setup).
-- KaBuM!/Awin: cadastro enviado em 13/12, esperando aprovação.
-- Shopee: inscrição enviada em 13/12, resposta em até 3 dias úteis. Depois: Sub IDs `bugtech`, `bughard`, `bugsetup` e pedir a Open API.
+- KaBuM!/Awin: aprovado em 14/12. Publisher ID **3186938** (conta Bug de Preço), link automático ligado. Pedido de entrada no programa KaBuM BR feito em 13/12: confirmar em Anunciantes que está aprovado e que o ID do anunciante é 17729.
+- Shopee: aprovado em 14/12. Falta pedir a **Open API** no painel; com o App ID e o Secret, criar as variáveis `SHOPEE_APP_ID` e `SHOPEE_SECRET` no ambiente da nuvem (menu do ambiente → Editar), nunca no chat. Sub IDs por canal: `bugtech`, `bughard`, `bugsetup`.
 - Pichau (Creator Network): solicitação enviada em 13/12, resposta em 3 a 5 dias úteis (olhar também o spam).
 
 | ordem | loja | onde se cadastrar | o que me mandar depois / onde pôr |
