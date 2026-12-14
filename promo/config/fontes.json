@@ -171,6 +171,7 @@
     ],
     "aceitar_sem_conferir": true,
     "aceitar_outros": false,
-    "tolerancia": 1.05
+    "tolerancia": 1.05,
+    "levar_cupom": false
   }
 }

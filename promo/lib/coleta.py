@@ -334,11 +334,16 @@ def radar(con) -> dict:
                 continue
             if not preco and anunciado:
                 of["preco"] = anunciado
-            of["cupom"] = of.get("cupom") or d["cupom"]
+            # cupom citado pelo outro canal pode ser cupom PESSOAL dele (a venda conta para ele): não vai para o
+            # post, a menos que fontes.json → radar → levar_cupom seja true. Fica guardado na dica para consulta.
+            if c.get("levar_cupom"):
+                of["cupom"] = of.get("cupom") or d["cupom"]
             of["fonte"] = f"radar:{canal}"
             of["extra"] = dict(of.get("extra") or {}, radar={
                 "canal": canal, "nome_canal": nome, "post": d["post"], "preco_anunciado": anunciado,
-                "conferido": bool(conferido), "obs": obs})
+                "conferido": bool(conferido), "obs": obs, "cupom_do_canal": d["cupom"],
+                # página pública que mostra o preço (perfil social do ML): a conferência antes da rodada relê ela
+                "pagina": final if loja == "mercadolivre" and "/social/" in final else None})
             try:
                 _, oid = registrar(con, of, categoria=cat)
             except Exception as e:  # noqa: BLE001

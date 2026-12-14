@@ -33,7 +33,9 @@ abre uma oferta "nova" para a curadoria.
 Radar, regras de convivência: nunca copiar o texto nem a imagem do outro canal (o post é nosso, a foto é a da
 loja); nunca ler grupo de WhatsApp com robô; nunca passar por bloqueio de site. O radar se identifica como
 `canal-promo-radar/1.0`. Para testar um canal novo: `python3 promo/lib/fontes/radar.py <canal> 24` (só mostra as
-dicas). Na curadoria, oferta do radar sem histórico nosso vale 40 pontos com preço conferido e 20 sem
+dicas). O cupom citado pelo outro canal NÃO vai para o post (pode ser cupom pessoal dele; fica em
+`extra.radar.cupom_do_canal`; `levar_cupom: true` muda isso). Na curadoria, oferta do radar sem histórico nosso vale
+45 pontos com preço conferido e 20 sem
 (`regras.json → radar_pontos_conferido / radar_pontos_sem_conferir`).
 Para achar o caminho de uma categoria nova da KaBuM!: abra a categoria no site e copie o caminho do endereço
 (ex.: `/perifericos/headset-gamer`); teste com `python3 promo/lib/fontes/kabum.py <caminho>`.

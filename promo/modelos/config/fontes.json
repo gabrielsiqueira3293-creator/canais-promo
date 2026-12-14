@@ -151,7 +151,7 @@
     ]
   },
   "radar": {
-    "_comentario": "Canais PÚBLICOS de promoção no Telegram lidos como dica (t.me/s/<canal>). Só o link e o preço anunciado são aproveitados: o produto é lido na loja e o post sai com o nosso texto e o nosso link. 'horas': idade máxima do post. 'lojas': lojas aceitas (ponha 'shopee' quando a API da Shopee estiver liberada). 'aceitar_sem_conferir': aceita Amazon/Shopee com o preço anunciado, marcado para conferir no celular. 'tolerancia': com o preço da loja mais de 5% acima do anunciado (e sem cupom) a dica é descartada.",
+    "_comentario": "Canais PÚBLICOS de promoção no Telegram lidos como dica (t.me/s/<canal>). Só o link e o preço anunciado são aproveitados: o produto é lido na loja e o post sai com o nosso texto e o nosso link. 'horas': idade máxima do post. 'lojas': lojas aceitas (ponha 'shopee' quando a API da Shopee estiver liberada). 'aceitar_sem_conferir': aceita Amazon/Shopee com o preço anunciado, marcado para conferir no celular. 'tolerancia': com o preço da loja mais de 5% acima do anunciado (e sem cupom) a dica é descartada. 'levar_cupom': o cupom citado pelo outro canal pode ser pessoal dele (a venda conta para ele), por isso fica fora do post (false).",
     "ativo": false,
     "horas": 6,
     "canais": [
@@ -169,6 +169,7 @@
     ],
     "aceitar_sem_conferir": true,
     "aceitar_outros": false,
-    "tolerancia": 1.05
+    "tolerancia": 1.05,
+    "levar_cupom": false
   }
 }

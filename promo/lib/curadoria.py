@@ -10,7 +10,7 @@ A nota vem principalmente do HISTÓRICO REAL de preço (gravado por nós), não 
   +25     bateu o preço-alvo que vocês definiram para um produto vigiado
   +5 cupom · +3 frete grátis · até 7 confiança da loja · até 10 procura da categoria · até 5 comissão
   +3      produto muito vendido (dado da API)
-  40 / 20 sem histórico, mas apontada por um canal do radar do Telegram: 40 com o preço conferido na loja, 20 sem
+  45 / 20 sem histórico, mas apontada por um canal do radar do Telegram: 45 com o preço conferido na loja, 20 sem
           conferir (regras.json → radar_pontos_conferido / radar_pontos_sem_conferir)
 
 O preço riscado (~de~) só aparece quando existe histórico próprio de pelo menos N dias (regras.json →
@@ -74,7 +74,7 @@ def avaliar(con, oferta, produto, regras: dict, cfg_loja: dict) -> dict:
     elif radar:
         # dica de outro canal de promoção: alguém já escolheu a oferta; vale mais se o preço foi conferido na loja
         if radar.get("conferido"):
-            pts += regras.get("radar_pontos_conferido", 40)
+            pts += regras.get("radar_pontos_conferido", 45)
             motivos.append(f"apontada no Telegram por {radar.get('nome_canal') or radar.get('canal')}, preço conferido na loja")
         else:
             pts += regras.get("radar_pontos_sem_conferir", 20)

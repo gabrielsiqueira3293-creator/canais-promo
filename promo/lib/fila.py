@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import mimetypes
 from datetime import datetime
 from pathlib import Path
@@ -56,6 +57,19 @@ def link_do_canal(con, produto, canal_id: str) -> tuple[str | None, str]:
     return url, como
 
 
+def link_sem_afiliado(produto, canal_id: str, como: str = "") -> tuple[str | None, str]:
+    """Produto sem link de afiliado para o canal: regras.json → link_faltando decide. Devolve (link ou None, aviso).
+    "loja": link normal da loja, sem comissão (o canal tem conteúdo enquanto a conta da loja não sai);
+    "espaco": texto com [link] para colar na hora; "pular" (padrão): o post não é criado."""
+    modo = config.regras().get("link_faltando")
+    nome = produto["titulo"][:50]
+    if modo == "loja":
+        return produto["url"], f"{canal_id}: '{nome}' sai com o link normal da loja (sem comissão)"
+    if modo == "espaco":
+        return "", f"{canal_id}: '{nome}' sai com o espaço do link: cole o link na hora"
+    return None, f"{canal_id}: sem link de afiliado para '{nome}' ({como})"
+
+
 def _rodadas(canal: dict) -> list[tuple[str, int]]:
     r = canal.get("rodadas") or {"09:00": 1, "12:30": 1, "18:00": 1, "21:00": 1}
     return sorted(r.items())
@@ -92,17 +106,9 @@ def montar(con, dia: str | None = None, refazer: bool = False) -> dict:
             produto = con.execute("SELECT * FROM produtos WHERE id = ?", (o["produto_id"],)).fetchone()
             link, como = link_do_canal(con, produto, canal["id"])
             if not link:
-                modo_falta = config.regras().get("link_faltando")
-                if modo_falta == "loja":
-                    # link normal da loja, sem comissão: para o canal ter conteúdo e crescer enquanto a conta de
-                    # afiliado da loja não sai. Some sozinho quando a loja é ligada em lojas.json.
-                    avisos.append(f"{canal['id']}: '{produto['titulo'][:50]}' sai com o link normal da loja (sem comissão)")
-                    link = produto["url"]
-                elif modo_falta == "espaco":
-                    avisos.append(f"{canal['id']}: '{produto['titulo'][:50]}' sai com o espaço do link: cole o link na hora")
-                    link = ""
-                else:
-                    avisos.append(f"{canal['id']}: sem link de afiliado para '{produto['titulo'][:50]}' ({como})")
+                link, aviso = link_sem_afiliado(produto, canal["id"], como)
+                avisos.append(aviso)
+                if link is None:
                     continue
             dados = posts.dados_do_post(produto, o, canal["id"], link)
             texto = posts.montar(dados, canal)
@@ -161,8 +167,13 @@ def reescrever(con, post_id: int, gancho: str | None = None, titulo: str | None 
     o = con.execute("SELECT * FROM ofertas WHERE id = ?", (p["oferta_id"],)).fetchone()
     prod = con.execute("SELECT * FROM produtos WHERE id = ?", (p["produto_id"],)).fetchone()
     canal = config.canal(p["canal"])
+    # o link que o post já tem continua: o de afiliado (cache), senão o que está no texto, senão a regra link_faltando
     link = con.execute("SELECT url FROM links WHERE produto_id = ? AND canal = ?", (prod["id"], p["canal"])).fetchone()
-    dados = posts.dados_do_post(prod, o, p["canal"], link["url"] if link else "")
+    url = link["url"] if link else None
+    if not url:
+        no_texto = re.findall(r"https?://\S+", (p["texto"] or "").split("🛒")[-1])
+        url = no_texto[-1] if no_texto else (link_sem_afiliado(prod, p["canal"])[0] or "")
+    dados = posts.dados_do_post(prod, o, p["canal"], url)
     dados["gancho"] = gancho if gancho is not None else p["gancho"]
     dados["titulo_curto"] = titulo or p["titulo"]
     texto = posts.montar(dados, canal)
@@ -218,6 +229,25 @@ def marcar(con, ids: list[int], status: str, envio: str = "painel", msg_id: str 
     return n
 
 
+def _ler_para_conferir(prod, oferta) -> dict:
+    """Lê o preço atual. Mercado Livre não abre a página do produto para robô (pede verificação de conta), então
+    o preço vem do perfil social de afiliado: o seu link do Gerador ou a página que o radar achou."""
+    from fontes import pagina
+    if prod["loja"] != "mercadolivre":
+        return pagina.ler(prod["url"])
+    from fontes import radar
+    extra = json.loads(oferta["extra"] or "{}")
+    candidatas = [u for u in (prod["url_afiliado"], (extra.get("radar") or {}).get("pagina")) if u and "/social/" in u]
+    if not candidatas:
+        raise ValueError("Mercado Livre só deixa conferir pelo link do Gerador ou pela página do radar")
+    pid = links.id_produto(prod["url"], "mercadolivre")
+    for u in candidatas:
+        of = radar._ml_social(radar.baixar(u))
+        if of and of.get("preco") and (not pid or links.id_produto(of["url"], "mercadolivre") == pid):
+            return of
+    raise ValueError("o produto não apareceu na página de afiliado do Mercado Livre")
+
+
 def conferir(con, dia: str, rodada: str | None = None, tolerancia: float = 0.02, ids: list[int] | None = None) -> list[str]:
     """Relê o preço dos produtos da fila (os que vêm de página) antes de postar. Subiu além da tolerância ou
     esgotou: o post vira 'expirado'. Caiu: o texto é refeito com o preço novo."""
@@ -241,7 +271,7 @@ def conferir(con, dia: str, rodada: str | None = None, tolerancia: float = 0.02,
             continue
         if prod["id"] not in vistos:
             try:
-                vistos[prod["id"]] = pagina.ler(prod["url"])
+                vistos[prod["id"]] = _ler_para_conferir(prod, o)
             except Exception as e:  # noqa: BLE001
                 vistos[prod["id"]] = e
         lido = vistos[prod["id"]]

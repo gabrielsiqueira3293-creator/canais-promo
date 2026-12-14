@@ -56,7 +56,12 @@ Relê a página de cada produto da rodada:
 - subiu além de 2% ou esgotou → o post vira "expirado" (sai do painel);
 - caiu → texto e cartão refeitos com o preço novo;
 - não deu para ler (anti-robô, rede) → avisa para conferir no link antes de postar;
-- ofertas da API (Shopee/AliExpress) → avisa para conferir no link (a API não tem "reler" barato).
+- ofertas da API (Shopee/AliExpress) → avisa para conferir no link (a API não tem "reler" barato);
+- Mercado Livre → a página do produto pede verificação de conta para robô, então o preço é relido no perfil social de
+  afiliado: o link do Gerador salvo no produto ou a página que o radar achou. Sem nenhum dos dois, avisa para conferir.
+
+`reescrever` (trocar gancho ou título) mantém o link que o post já tem; só usa a regra `link_faltando` se o post não
+tinha link nenhum.
 
 Depois de conferir, abra o painel de novo (é regerado).
 
